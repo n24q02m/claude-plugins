@@ -2,4 +2,4 @@
 # CI and `mise run test` install exactly these pins; Renovate keeps them current.
 pytest==9.2.0
 pytest-cov==7.1.0
-coverage==7.17.3
+coverage==7.17.4
