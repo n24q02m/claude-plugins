@@ -32,8 +32,7 @@ on:
         required: true
         type: string
 
-permissions:
-  contents: write
+permissions: {}
 
 # ci-policy: allow concurrency reason: serialize plugin syncs, never cancel one mid-push
 concurrency:
@@ -44,19 +43,25 @@ jobs:
   sync:
     name: Sync Plugin
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 20
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
+          disable-telemetry: true
 
       - name: Generate GitHub App Token
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ vars.CI_APP_ID }}
           private-key: ${{ secrets.CI_APP_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: claude-plugins
+          permission-contents: write
 
       - name: Resolve inputs
         id: inputs
@@ -66,12 +71,14 @@ jobs:
         run: |
           set -euo pipefail
           EOF=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)
-          printf "repo<<%s\n" "$EOF" >> "$GITHUB_OUTPUT"
-          printf "%s\n" "$REPO" >> "$GITHUB_OUTPUT"
-          printf "%s\n" "$EOF" >> "$GITHUB_OUTPUT"
-          printf "tag<<%s\n" "$EOF" >> "$GITHUB_OUTPUT"
-          printf "%s\n" "$TAG" >> "$GITHUB_OUTPUT"
-          printf "%s\n" "$EOF" >> "$GITHUB_OUTPUT"
+          {
+            printf "repo<<%s\n" "$EOF"
+            printf "%s\n" "$REPO"
+            printf "%s\n" "$EOF"
+            printf "tag<<%s\n" "$EOF"
+            printf "%s\n" "$TAG"
+            printf "%s\n" "$EOF"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Validate inputs
         env:
@@ -107,6 +114,7 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
           path: marketplace
+          persist-credentials: false
 
       - name: Checkout source repo at tag
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -114,7 +122,7 @@ jobs:
           repository: n24q02m/${{ steps.inputs.outputs.repo }}
           ref: ${{ steps.inputs.outputs.tag }}
           path: source
-          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
 
       - name: Sync plugin files
         env:
@@ -190,6 +198,7 @@ jobs:
 
       - name: Commit and push
         env:
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
           REPO: ${{ steps.inputs.outputs.repo }}
           TAG: ${{ steps.inputs.outputs.tag }}
         working-directory: marketplace
@@ -205,6 +214,11 @@ jobs:
           fi
           COMMIT_MSG="chore(plugins): sync $REPO to $VERSION"
           git commit -m "$COMMIT_MSG"
+          # Ephemeral git auth (checkout uses persist-credentials: false).
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$APP_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="$AUTH_HEADER"
           # Retry push on race with concurrent plugin-sync runs.
           # Concurrency group serializes most cases, but rapid
           # dispatch bursts can still produce push-time
