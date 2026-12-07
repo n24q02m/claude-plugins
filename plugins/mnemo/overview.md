@@ -16,11 +16,11 @@ Eleven single-purpose memory tools (the primary interface), the deprecated `memo
 
 mnemo is self-hosted and speaks Streamable HTTP only, on a single `/mcp` endpoint. Run an instance locally with `uvx --python 3.13 --from n24q02m-mnemo n24q02m-mnemo` (loopback, no auth), as an always-on docker compose stack, or on a host of your own behind TLS with token or per-user (`multi`) auth. Any MCP client that supports HTTP servers connects to it -- Claude Code (with or without the plugin), Codex, Gemini CLI, Cursor, Windsurf, and claude.ai web as a custom connector for a remote instance hosted on the internet, when your organization has request-header authentication (beta; see [setup](/servers/mnemo/setup/)).
 
-All state is one SQLite database under `~/.mnemo/`; back it up or move it with any file tool, or use `export_memories` / `import_memories`.
+All state is one SQLite database under `~/.n24q02m/mnemo/`; back it up or move it with any file tool, or use `export_memories` / `import_memories`.
 
 ## Configuration
 
-Auth and providers live in the host-owned `~/.mnemo/config.toml`. Each task -- embedding, reranking, chat (compression, consolidation, importance scoring), and scoring -- has its own `[models.*]` cell with an OpenAI-compatible `base_url`, `api_key`, and `model`, so cloud and local providers can be mixed. With no embedding or rerank cell, mnemo uses local Fastretrieval ONNX models and needs no API key; an unconfigured cell never selects a paid provider. Full walkthrough in [setup](/servers/mnemo/setup/).
+Auth and providers live in the host-owned `~/.n24q02m/mnemo/config.toml`. Each task -- embedding, reranking, chat (compression, consolidation, importance scoring), and scoring -- has its own `[models.*]` cell with an OpenAI-compatible `base_url`, `api_key`, and `model`, so cloud and local providers can be mixed. With no embedding or rerank cell, mnemo uses local Fastretrieval ONNX models and needs no API key; an unconfigured cell never selects a paid provider. Full walkthrough in [setup](/servers/mnemo/setup/).
 
 ## Next steps
 

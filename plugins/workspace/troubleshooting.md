@@ -48,7 +48,7 @@ HTTP startup fails when `CREDENTIAL_SECRET` is missing, because each user's cred
 
 ## Writing to a spreadsheet fails
 
-`sheets` is read-only: `getText`, `getRange`, and `getMetadata` only. There is no write action.
+`sheets` supports both read (`getText`, `getRange`, `getMetadata`) and write (`create`, `updateRange`, `appendRows`, `clearRange`, `addSheet`) actions; `drive` handles deleting or trashing entire spreadsheet files.
 
 ## Transport mismatch / duplicate entries in `/mcp`
 

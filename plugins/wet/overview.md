@@ -27,7 +27,7 @@ Clients: Claude Code (with the plugin, or `claude mcp add --transport http`), Co
 
 ## Configuration
 
-Auth, bind address, and provider settings live in the host-owned `~/.wet/config.toml` (create it with `wet config init`). Embedding, reranking, and LLM tasks use independent `[models.*]` cells over OpenAI-compatible HTTP; with no embed/rerank cell, wet falls back to local ONNX models. Search and browser backends are chosen with environment variables on the server host. MCP clients never see this file.
+Auth, bind address, and provider settings live in the host-owned `~/.n24q02m/wet/config.toml` (create it with `wet config init`). Embedding, reranking, and LLM tasks use independent `[models.*]` cells over OpenAI-compatible HTTP; with no embed/rerank cell, wet falls back to local ONNX models. Search and browser backends are chosen with environment variables on the server host. MCP clients never see this file.
 
 ## Next steps
 

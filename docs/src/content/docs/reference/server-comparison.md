@@ -8,11 +8,11 @@ description: Side-by-side comparison of the 7 active servers in the stack, the h
 | `hull` | — | (foundation lib) | — | — | Python + TypeScript | Apache-2.0 |
 | `wet` | 4 + 2 | `http` | yes | GHCR | Python | Apache-2.0 |
 | `mnemo` | 5 + 2 | `http` | yes | GHCR | Python | Apache-2.0 |
-| `crg` | 5 + 2 | `stdio` | no | GHCR | Python | Apache-2.0 |
+| `crg` | 5 + 2 | `stdio` (+ `http`) | yes | GHCR | Python | Apache-2.0 |
 | `imagine-mcp` † | 4 + 2 | (archived) | — | GHCR | Python | Apache-2.0 |
 | `telegram` | 6 + 2 | `stdio` (+ `http`) | yes | GHCR | Python | Apache-2.0 |
 | `notion` | 7 + 2 | `stdio` (+ `http`) | yes | GHCR | TypeScript | Apache-2.0 |
-| `email` | 6 + 2 | `stdio` (+ `http`) | no (single-user token) | GHCR | TypeScript | Apache-2.0 |
+| `email` | 6 + 2 | `stdio` (+ `http`) | yes | GHCR | TypeScript | Apache-2.0 |
 | `better-godot-mcp` † | 19 + 2 | (archived) | — | GHCR | TypeScript | Apache-2.0 |
 | `workspace` | 11 + 2 | `stdio` (+ `http`) | yes | GHCR | TypeScript | Apache-2.0 |
 
@@ -23,9 +23,9 @@ description: Side-by-side comparison of the 7 active servers in the stack, the h
 ## At a glance
 
 - **wet and mnemo are HTTP-only** — one local process holds the index and models and serves every client on the machine.
-- **crg is stdio-only** — it runs as a child of the client (or from the `crg` CLI).
+- **crg defaults to `stdio`** — it runs as a child of the client, from the `crg` CLI, or via opt-in self-hosted HTTP (`no-auth`, `token`, `multi`).
 - **telegram, notion, email and workspace default to `stdio`** — HTTP is an opt-in, self-hosted transport with its own auth mode (`no-auth` on loopback, `token`, or `multi`). See the [mode matrix](/reference/mode-matrix/).
-- **email HTTP is single-user** — one shared token, no per-user credential store.
+- **email HTTP supports `no-auth`, `token`, and `multi`** — `token` shares one token hash, while `multi` isolates mailboxes per caller namespace.
 - **workspace brings your own Google OAuth client** — the first run consents through a loopback redirect. Its HTTP mode is self-host only; there is no hosted instance.
 - **No server has a hosted endpoint** — everything runs on your machine or your own host.
 - **hull is not a server** — it's the shared library every active server consumes (HTTP transport, token auth, encrypted credential storage, CLI built-ins). It replaces the archived `mcp-core`.

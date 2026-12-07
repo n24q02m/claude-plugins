@@ -16,7 +16,7 @@ This plugin supports 3 install methods. Pick the one that matches your use case:
 
 ## Prerequisites
 
-- **Python 3.13** (3.14+ is NOT supported)
+- **Python 3.11–3.15** (`uvx --python 3.13` recommended)
 - `uv` or `uvx` installed ([docs](https://docs.astral.sh/uv/getting-started/installation/))
 - Docker (optional, for Method 2)
 - A Telegram account and either a bot token (bot mode) or a phone number (user mode)
@@ -70,10 +70,10 @@ uvx --python 3.13 --from n24q02m-telegram telegram auth --phone +15551234567
 
 1. Telegram sends an OTP to your **Telegram app** (not SMS); enter it at the prompt.
 2. If the account has 2FA, enter the password at the prompt. It is never stored in an environment variable.
-3. The Telethon session is stored as `~/.telegram/<session_name>.session` (mode 0600), and the credentials are saved to `~/.telegram/config.json`, encrypted with the machine key `~/.telegram/.secret`.
+3. The Telethon session is stored as `~/.n24q02m/telegram/<session_name>.session` (mode 0600), and the credentials are saved to `~/.n24q02m/telegram/config.json`, encrypted with the machine key `~/.n24q02m/telegram/.secret` (legacy `~/.telegram/` is migrated non-destructively).
 4. Check with `telegram status`, then restart the server.
 
-The PreToolUse hook shipped with telegram 4.25.0 does not read `~/.telegram/`. It lets `message`, `chat`, `media` and `contact` calls through only when `TELEGRAM_PHONE` or `TELEGRAM_BOT_TOKEN` is set in its environment or the legacy `~/.config/mcp/config.enc` file exists (`config` and `help` always pass), so set `TELEGRAM_PHONE` to the same number as well. Environment variables take precedence over saved credentials.
+The PreToolUse hook allows `message`, `chat`, `media` and `contact` calls through when `TELEGRAM_PHONE` or `TELEGRAM_BOT_TOKEN` is set in the environment or saved credentials exist in `~/.n24q02m/telegram/config.json` (or legacy `~/.telegram/config.json` / `~/.config/mcp/config.enc`; `config` and `help` always pass). Environment variables take precedence over saved credentials.
 
 The bundled public Telegram API pair is used by default, so you do **not** need to register at my.telegram.org. Set `TELEGRAM_API_ID` / `TELEGRAM_API_HASH` to use your own, or `USE_BUNDLED_TELEGRAM_CLIENT=false` to require your own.
 
@@ -165,7 +165,7 @@ Put it behind a TLS-terminating reverse proxy or a private network, and use `tok
 
 Keep the token in the client's secret store or environment, not in a committed file.
 
-> Python 3.14+ is **not supported**: the package declares `requires-python = "==3.13.*"`.
+> Python 3.11–3.15 is supported (`requires-python = ">=3.11.5,<3.16"`); examples use `uvx --python 3.13` as the pinned default.
 
 ## Environment Variable Reference
 
@@ -176,7 +176,7 @@ Keep the token in the client's secret store or environment, not in a committed f
 | `TELEGRAM_API_ID` / `TELEGRAM_API_HASH` | No | bundled public pair | Override the bundled Telegram API pair |
 | `USE_BUNDLED_TELEGRAM_CLIENT` | No | `true` | Set to `false` to require your own API pair |
 | `TELEGRAM_SESSION_NAME` | No | `default` | Telethon session file name |
-| `TELEGRAM_DATA_DIR` | No | `~/.telegram` | Telethon session directory (saved credentials stay in `~/.telegram/`) |
+| `TELEGRAM_DATA_DIR` | No | `~/.n24q02m/telegram` | Telethon session directory (saved credentials stay in `~/.n24q02m/telegram/`) |
 | `MCP_TRANSPORT` | No | `stdio` | Set to `http` (or pass `--http`) to start the HTTP server; `TRANSPORT_MODE` is an alias |
 
 There is no `TELEGRAM_PASSWORD` variable: `telegram auth` prompts for the 2FA password and never stores it in the environment.

@@ -151,7 +151,7 @@ Keep the token in the client's secret store or environment, not in a committed f
 
 | Variable | Required | Default | Description |
 |:---------|:---------|:--------|:------------|
-| `EMAIL_ACCOUNTS_FILE` | Alternative | `~/.email/accounts.toml` when it exists | Path to a TOML accounts file; wins over `EMAIL_CREDENTIALS` and `EMAIL_USER`. `off`, `none`, `false` or `0` disables the lookup. |
+| `EMAIL_ACCOUNTS_FILE` | Alternative | `~/.n24q02m/email/accounts.toml` when it exists | Path to a TOML accounts file; wins over `EMAIL_CREDENTIALS` and `EMAIL_USER`. `off`, `none`, `false` or `0` disables the lookup. |
 | `EMAIL_CREDENTIALS` | Alternative | -- | `email:app-password` per account, comma-separated for multiple accounts. Optional custom IMAP host/port: `email:password:imap_host:imap_port`. |
 | `EMAIL_USER` | Alternative (single account) | -- | Email address; used with `EMAIL_APP_PASSWORD`. |
 | `EMAIL_APP_PASSWORD` | Alternative (single account) | -- | App password (Gmail/Yahoo/iCloud) or Outlook App Password; used with `EMAIL_USER`. |
@@ -188,7 +188,7 @@ npx @n24q02m/email auth outlook you@outlook.com
 1. The CLI prints a device code and a Microsoft login URL.
 2. Open the URL and enter the code.
 3. Sign in and authorize.
-4. Tokens are saved to `~/.email/tokens.json` (`/data/.email/tokens.json` in Docker). Sign out with `email logout [<address>]`.
+4. Tokens are saved to `~/.n24q02m/email/tokens.json` (`/data/.n24q02m/email/tokens.json` in Docker). Sign out with `email logout [<address>]`.
 
 The bundled public Azure client needs no app registration of your own. A Microsoft 365 work or school mailbox, including one on your own domain, needs `OUTLOOK_TENANT=common` (or a tenant GUID) and `OUTLOOK_EXTRA_DOMAINS=company.com`.
 

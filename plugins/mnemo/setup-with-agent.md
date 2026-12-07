@@ -10,7 +10,7 @@ Ask the user whether a mnemo instance already runs (a compose stack, a remote ho
 
 ## Step 2: Start an instance
 
-Requires Python 3.13 and `uv`.
+Requires Python 3.11–3.14 (`uvx --python 3.13` recommended) and `uv`.
 
 **Local, single user (no-auth, loopback only):**
 

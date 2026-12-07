@@ -12,10 +12,10 @@ Every server runs on a machine you control. A server offers `stdio`, `http`, or 
 | `hull` | — | — | — | (foundation library, not a server) |
 | `wet` | — | yes | `no-auth`, `token`, `multi` | `http` (only transport) |
 | `mnemo` | — | yes | `no-auth`, `token`, `multi` | `http` (only transport) |
-| `crg` | yes | — | — | `stdio` |
+| `crg` | yes | yes | `no-auth`, `token`, `multi` | `stdio` |
 | `telegram` | yes | yes | `no-auth`, `token`, `multi` | `stdio` |
 | `notion` | yes | yes | `multi` (default), `token`, `no-auth` | `stdio` |
-| `email` | yes | yes | `token` (single user), `no-auth` (loopback only) | `stdio` |
+| `email` | yes | yes | `multi`, `token`, `no-auth` (loopback only) | `stdio` |
 | `workspace` | yes | yes | `multi` | `stdio` |
 | `imagine-mcp` †, `better-godot-mcp` † | — | — | — | archived; not covered by this matrix |
 

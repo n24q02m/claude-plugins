@@ -4,7 +4,7 @@ mnemo is a self-hosted memory server. It speaks **Streamable HTTP only** on a si
 
 The repo is `n24q02m/mnemo`; the PyPI package is `n24q02m-mnemo` (the separate `mnemo-mcp` PyPI package is a transitional stub that installs it). It ships the server plus the `mnemo` memory CLI:
 
-- `n24q02m-mnemo` (also installed as `mnemo-mcp`, a legacy alias for `uvx mnemo-mcp` configs) -- a bare invocation starts the HTTP server; `token-hash`, `token-verify`, `warmup`, `config-init` and `config` run one operator action and exit. `config` covers `init`, `path`, `show`, `get <key>` and `set <key> <value>` on `~/.mnemo/config.toml`.
+- `n24q02m-mnemo` (also installed as `mnemo-mcp`, a legacy alias for `uvx mnemo-mcp` configs) -- a bare invocation starts the HTTP server; `token-hash`, `token-verify`, `warmup`, `config-init` and `config` run one operator action and exit. `config` covers `init`, `path`, `show`, `get <key>` and `set <key> <value>` on `~/.n24q02m/mnemo/config.toml`.
 - `mnemo` (also installed as `mnemo-pilot`) -- a CLI over the memory database (`capture`, `recall`, `reflect`, `fetch`, `standing-*`, each taking `--db <path>`). It never starts a server.
 
 ## Method overview
@@ -22,7 +22,7 @@ Every method needs a running instance -- Method 1 only changes how Claude Code c
 
 ## Prerequisites
 
-- **Python 3.13** (3.14+ is not supported) and [`uv`](https://docs.astral.sh/uv/getting-started/installation/), for Methods 1, 2, and 4
+- **Python 3.11–3.14** (`uvx --python 3.13` recommended) and [`uv`](https://docs.astral.sh/uv/getting-started/installation/), for Methods 1, 2, and 4
 - Docker with Compose, for Method 3
 
 ## Start an instance
@@ -39,7 +39,7 @@ With no config file the server binds `127.0.0.1:8000` with `auth = "no-auth"`. `
 To write a real config to edit:
 
 ```bash
-uvx --python 3.13 --from n24q02m-mnemo n24q02m-mnemo config-init   # writes ~/.mnemo/config.toml; --force overwrites
+uvx --python 3.13 --from n24q02m-mnemo n24q02m-mnemo config-init   # writes ~/.n24q02m/mnemo/config.toml; --force overwrites
 ```
 
 ### Always-on: docker compose
@@ -56,7 +56,7 @@ docker compose -f docker-compose.http.yml up --build -d
 
 To build the image without Compose: `docker build --target http .`
 
-## Instance config (`~/.mnemo/config.toml`)
+## Instance config (`~/.n24q02m/mnemo/config.toml`)
 
 All auth and provider settings live in this host-owned file. MCP clients never see it.
 
@@ -71,9 +71,9 @@ All auth and provider settings live in this host-owned file. MCP clients never s
 
 | `auth` | Bind allowed | Storage | Who can read the data |
 |---|---|---|---|
-| `no-auth` (default) | loopback only | `~/.mnemo/memories.db` | Only your OS user |
+| `no-auth` (default) | loopback only | `~/.n24q02m/mnemo/memories.db` | Only your OS user |
 | `token` | any | same, one shared namespace | Anyone holding the shared token |
-| `multi` | any | per-namespace `~/.mnemo/subs/<ns>/memories.db` | Each token holder sees only their own namespace |
+| `multi` | any | per-namespace `~/.n24q02m/mnemo/subs/<ns>/memories.db` | Each token holder sees only their own namespace |
 
 ### Token setup (`auth = "token"`)
 
@@ -168,7 +168,7 @@ Other remote clients connect the same way. claude.ai web adds the instance as a 
 
 ## Backup and migration
 
-All state is one SQLite (WAL) database plus `config.toml` under `~/.mnemo/` (under `/data/.mnemo/` in the container). The server has no embedded sync; back up or move the directory with `rclone` or any file tool while the server is stopped, or use `export_memories` / `import_memories`.
+All state is one SQLite (WAL) database plus `config.toml` under `~/.n24q02m/mnemo/` (under `/data/.n24q02m/mnemo/` or legacy `/data/.mnemo/` in the container). The server has no embedded sync; back up or move the directory with `rclone` or any file tool while the server is stopped, or use `export_memories` / `import_memories`.
 
 ## Environment variables
 
@@ -179,7 +179,7 @@ Most settings live in `config.toml`. The server also reads:
 | `MNEMO_HOST` / `MNEMO_PORT` | from `[server]` | Override the bind address |
 | `MNEMO_AUTH_TOKEN` | -- | Token read by `n24q02m-mnemo token-hash` |
 | `HULL_EMBED_API_KEY` / `HULL_RERANK_API_KEY` / `HULL_CHAT_API_KEY` / `HULL_JEV_SCORE_API_KEY` | -- | `api_key` for the matching `[models.*]` cell |
-| `DB_PATH` / `MNEMO_DB_PATH` | `~/.mnemo/memories.db` | Database location |
+| `DB_PATH` / `MNEMO_DB_PATH` | `~/.n24q02m/mnemo/memories.db` | Database location |
 | `REINDEX_ON_MODEL_CHANGE` | `false` | One-shot vector rebuild after changing the embedding model |
 | `RERANK_ENABLED` | `true` | Toggle reranking |
 | `RERANK_TOP_N` | `10` | Results kept after reranking |

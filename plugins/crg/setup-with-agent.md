@@ -40,7 +40,7 @@ The plugin includes SessionStart, UserPromptSubmit, and PostToolUse hooks. Sessi
 
 ## Environment Variables
 
-All environment variables are **optional**. The server works with Fastretrieval's local ONNX embedding registry with zero configuration. crg does not read vendor-specific key variables (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `JINA_AI_API_KEY`, `COHERE_API_KEY`, and similar); keys go in the `[models.<task>]` cells of the instance config (`~/.crg/config.toml`, or `$CRG_CONFIG_DIR/config.toml`) or in the `HULL_*_API_KEY` variables below.
+All environment variables are **optional**. The server works with Fastretrieval's local ONNX embedding registry with zero configuration. crg does not read vendor-specific key variables (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `JINA_AI_API_KEY`, `COHERE_API_KEY`, and similar); keys go in the `[models.<task>]` cells of the instance config (`~/.n24q02m/crg/config.toml`, or `$CRG_CONFIG_DIR/config.toml`) or in the `HULL_*_API_KEY` variables below.
 
 ### Model Keys
 
@@ -79,8 +79,8 @@ Start an instance with `crg server start` (loopback, no-auth) or a container bui
 | `MCP_TRANSPORT` | No | `stdio` | Set to `http` to run the HTTP transport (`TRANSPORT_MODE=http` also works, as does `--http`) |
 | `MCP_HOST` | No | from config | Bind host; overrides `[server] host` |
 | `MCP_PORT` | No | from config | Bind port; overrides `[server] port` |
-| `CRG_CONFIG_DIR` | No | `~/.crg` | Directory holding the instance `config.toml` |
-| `CRG_DATA_DIR` | No | `~/.crg` | Per-user data directory for multi-user graphs |
+| `CRG_CONFIG_DIR` | No | `~/.n24q02m/crg` | Directory holding the instance `config.toml` |
+| `CRG_DATA_DIR` | No | `~/.n24q02m/crg` | Per-user data directory for multi-user graphs |
 | `CRG_CREDENTIALS_DB` | No | `~/.hull/hull.db` | Provider key-pool database, shared with every hull surface |
 
 ## Authentication

@@ -79,15 +79,20 @@ Mail.
 
 ## sheets
 
-Spreadsheets, read-only.
+Read and write Google Spreadsheets.
 
 | Action | Purpose | Key parameters |
 |---|---|---|
-| `getText` | Read the sheet as text | `spreadsheetId` |
+| `getText` | Read the sheet as text | `spreadsheetId`, optional `max_chars` / `full` |
 | `getRange` | Read a specific range | `spreadsheetId`, `range` |
 | `getMetadata` | Sheet names, sizes, properties | `spreadsheetId` |
+| `create` | Create a new spreadsheet | `title`, optional `sheetTitles` |
+| `updateRange` | Write values to a range | `spreadsheetId`, `range`, `values`, optional `valueInputOption` (`USER_ENTERED` / `RAW`) |
+| `appendRows` | Append rows to a sheet | `spreadsheetId`, `range`, `values`, optional `valueInputOption` / `insertDataOption` (`INSERT_ROWS` / `OVERWRITE`) |
+| `clearRange` | Clear cell values in a range | `spreadsheetId`, `range` |
+| `addSheet` | Add a worksheet tab | `spreadsheetId`, `title` |
 
-Writing to a spreadsheet is not exposed.
+Use `drive` to trash or delete an entire spreadsheet file.
 
 ## slides
 

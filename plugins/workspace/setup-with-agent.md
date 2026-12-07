@@ -2,8 +2,6 @@
 
 > Give this file to your AI agent to set up the workspace MCP server.
 
-> **Archived (2026-09-13).** The workspace repository is no longer maintained; its README recommends the official Google Workspace APIs instead. Existing installations keep working but receive no updates or support.
-
 Google Workspace over MCP: 11 composite tools (`docs`, `drive`, `calendar`, `gmail`, `sheets`, `slides`, `tasks`, `chat`, `people`, `forms`, `time`) plus `config` and `help`. Choose artifacts from the [published releases](https://github.com/n24q02m/workspace/releases); replace `<version>` in Docker examples with a published image version. HTTP examples configure your own endpoint; there is no endpoint hosted by the author.
 
 ## Prerequisite: a Google OAuth client
@@ -41,9 +39,9 @@ Claude Code prompts for both values (declared in `userConfig`; sensitive ones go
 | `GOOGLE_OAUTH_CLIENT_ID` | Required |
 | `GOOGLE_OAUTH_CLIENT_SECRET` | Required |
 
-Restart Claude Code. On the **first run** the server prints `Google authorization required. Open <url> in a browser to continue.` on stderr and waits for the consent before it serves MCP; the user opens that URL on the same machine, approves once, and the refresh token is stored encrypted locally (`~/.workspace/config.json`).
+Restart Claude Code. On the **first run** the server prints `Google authorization required. Open <url> in a browser to continue.` on stderr and waits for the consent before it serves MCP; the user opens that URL on the same machine, approves once, and the refresh token is stored encrypted locally (`~/.n24q02m/workspace/config.json`).
 
-Equivalent manual config for any MCP client (Node >= 24.21.0):
+Equivalent manual config for any MCP client (Node >= 22.13.0):
 
 ```json
 {

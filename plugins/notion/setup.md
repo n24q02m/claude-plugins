@@ -1,6 +1,6 @@
 # Notion MCP -- Manual Setup Guide
 
-> The Notion server authenticates with a **Notion integration token** (`ntn_...`). There is no browser setup form and no OAuth flow: the token comes from the `NOTION_TOKEN` environment variable or from `notion auth`, which stores it under `~/.notion/`.
+> The Notion server authenticates with a **Notion integration token** (`ntn_...`). There is no browser setup form and no OAuth flow: the token comes from the `NOTION_TOKEN` environment variable or from `notion auth`, which stores it under `~/.n24q02m/notion/`.
 
 ## Method overview
 
@@ -18,7 +18,7 @@ There is no endpoint hosted by the author. For HTTP you run the server yourself 
 
 ## Prerequisites
 
-- **Node.js** >= 24.22.3 (Method 1) or Docker (Methods 2 and 3)
+- **Node.js** >= 22.13.0 (Method 1) or Docker (Methods 2 and 3)
 - A **Notion account** with access to create integrations
 
 ## Method 1: Claude Code Plugin (Recommended)
@@ -75,7 +75,7 @@ If you would rather not keep the token in client config, store it once on the ma
 NOTION_TOKEN=<your-notion-token> npx -y @n24q02m/notion auth
 ```
 
-`notion auth` reads the token from `NOTION_TOKEN` or prompts for it (it is never taken from command-line arguments), checks it against Notion, and saves it to `~/.notion/config.json` with owner-only file permissions, encrypted with the machine key in `~/.notion/.secret`. A store an earlier release wrote under `~/.better-notion/` is copied forward once at startup. Later runs pick it up without `NOTION_TOKEN` being set. If neither is present in stdio mode, the server exits with an error on stderr listing both options.
+`notion auth` reads the token from `NOTION_TOKEN` or prompts for it (it is never taken from command-line arguments), checks it against Notion, and saves it to `~/.n24q02m/notion/config.json` with owner-only file permissions, encrypted with the machine key in `~/.n24q02m/notion/.secret`. Stores written by earlier releases under `~/.notion/` or `~/.better-notion/` are copied forward once at startup. Later runs pick it up without `NOTION_TOKEN` being set. If neither is present in stdio mode, the server exits with an error on stderr listing both options.
 
 ## Method 2: Docker stdio (fallback)
 
@@ -241,7 +241,7 @@ In `token` and `multi` modes the client must send `Authorization: Bearer <your-t
 
 ### npx: old version or "command not found"
 
-- Verify Node.js >= 24.22.3: `node --version`.
+- Verify Node.js >= 22.13.0: `node --version`.
 - Clear the npx cache or use the `@latest` tag: `npx -y @n24q02m/notion@latest`.
 
 See the [troubleshooting guide](/servers/notion/troubleshooting/) for more.

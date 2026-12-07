@@ -1,7 +1,5 @@
 # Workspace MCP -- Manual Setup Guide
 
-> **Archived (2026-09-13).** The workspace repository is no longer maintained; its README recommends the official Google Workspace APIs instead. Existing installations keep working but receive no updates or support.
-
 > Choose a version from the [published releases](https://github.com/n24q02m/workspace/releases). The examples below configure your own HTTP endpoint; there is no endpoint hosted by the author. Replace `<version>` in Docker examples with a published image version.
 
 ## Method overview
@@ -18,7 +16,7 @@ This plugin supports 3 install methods. Pick the one that matches your use case:
 
 ## Prerequisites
 
-- **Node.js** >= 24.21.0 (Method 1) or Docker (Methods 2 and 3)
+- **Node.js** >= 22.13.0 (Method 1) or Docker (Methods 2 and 3)
 - A Google account, and a Google Cloud project where you can create an OAuth client
 
 ### Create the Google OAuth client
@@ -57,7 +55,7 @@ When you run `/plugin install`, Claude Code prompts for the following. Sensitive
    /plugin install workspace@n24q02m-plugins
    ```
 4. Restart Claude Code -- the plugin auto-loads with your client injected.
-5. On the **first run** the server starts a temporary consent server on `127.0.0.1` and prints `Google authorization required. Open <url> in a browser to continue.` on stderr. Open that URL on the same machine and approve once; the refresh token is stored encrypted on your machine (`~/.workspace/config.json`), so later runs start without asking again.
+5. On the **first run** the server starts a temporary consent server on `127.0.0.1` and prints `Google authorization required. Open <url> in a browser to continue.` on stderr. Open that URL on the same machine and approve once; the refresh token is stored encrypted on your machine (`~/.n24q02m/workspace/config.json`), so later runs start without asking again.
 
 Or configure it by hand in any MCP client:
 
@@ -211,7 +209,7 @@ How the bearer header is set differs per client; see your client's documentation
 | `PORT` | No | `0` (OS-assigned); `8080` in the image | Listen port (http mode). |
 | `HOST` | No | `127.0.0.1` | Bind address (http mode); set `0.0.0.0` to expose the container. |
 
-Credentials are stored under `~/.workspace/` (the data volume in the container). A store an earlier release wrote under `~/.better-workspace/` is copied forward on startup, and the older `~/.better-workspace-mcp/` is read as a fallback.
+Credentials are stored under `~/.n24q02m/workspace/` (the data volume in the container). Stores an earlier release wrote under `~/.workspace/` or `~/.better-workspace/` are copied forward on startup, and the older `~/.better-workspace-mcp/` is read as a fallback.
 
 ## Verification
 

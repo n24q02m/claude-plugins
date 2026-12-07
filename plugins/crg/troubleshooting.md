@@ -38,7 +38,7 @@ For Cohere `embed-v4.0` and Voyage `voyage-4-lite`, stored and returned vectors 
 
 ## Model keys or settings not applying
 
-- crg takes no keys from clients. Keys are host-owned: put them in the `[models.<task>]` cells of `~/.crg/config.toml` (or `$CRG_CONFIG_DIR/config.toml`), or set `HULL_EMBED_API_KEY` / `HULL_CHAT_API_KEY`. With the plugin, enter them in the install prompts.
+- crg takes no keys from clients. Keys are host-owned: put them in the `[models.<task>]` cells of `~/.n24q02m/crg/config.toml` (or `$CRG_CONFIG_DIR/config.toml`), or set `HULL_EMBED_API_KEY` / `HULL_CHAT_API_KEY`. With the plugin, enter them in the install prompts.
 - Print the config path and contents with `crg config path` and `crg config show`.
 - Check state with `config(action="setup_status")`, which reports the configured model cells under `providers_configured`. `config(action="setup_start")` explains where the host configures keys. If the state seems stuck, `config(action="setup_reset")` returns to local mode and `config(action="setup_complete")` re-resolves it from the host config.
 - `config(action="set")` only changes `log_level` at runtime.

@@ -73,6 +73,30 @@ class TestCheckCredentials(unittest.TestCase):
         mock_exists.side_effect = lambda p: p == other
         self.assertFalse(check_credentials._is_configured())
 
+    @patch.dict(
+        os.environ,
+        {"CLAUDE_PLUGIN_OPTION_GOOGLE_OAUTH_CLIENT_ID": "opt-client-id"},
+        clear=True,
+    )
+    def test_is_configured_plugin_option_env(self):
+        self.assertTrue(check_credentials._is_configured())
+
+    @patch.dict(os.environ, {}, clear=True)
+    @patch("os.path.exists")
+    @patch("os.path.expanduser")
+    def test_is_configured_n24q02m_default_store(self, mock_expanduser, mock_exists):
+        mock_expanduser.return_value = "/home/user"
+        store = os.path.join("/home/user", ".n24q02m", "workspace", "config.json")
+        mock_exists.side_effect = lambda p: p == store
+        self.assertTrue(check_credentials._is_configured())
+
+    @patch.dict(os.environ, {"N24Q02M_HOME": "/custom/n24"}, clear=True)
+    @patch("os.path.exists")
+    def test_is_configured_n24q02m_home_env(self, mock_exists):
+        store = os.path.join("/custom/n24", "workspace", "config.json")
+        mock_exists.side_effect = lambda p: p == store
+        self.assertTrue(check_credentials._is_configured())
+
     @patch.dict(os.environ, {}, clear=True)
     @patch("os.path.exists")
     def test_not_configured(self, mock_exists):

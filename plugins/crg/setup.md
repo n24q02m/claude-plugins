@@ -18,7 +18,7 @@ There is no hosted endpoint. HTTP is self-host only, and the server must have fi
 
 ## Prerequisites
 
-- **Python 3.13** (3.14+ is NOT supported)
+- **Python 3.11–3.14** (`uvx --python 3.13` recommended)
 - `uv` or `uvx` installed ([docs](https://docs.astral.sh/uv/getting-started/installation/))
 - Docker (optional, for the containerized HTTP setup)
 - A code repository to analyze
@@ -91,7 +91,7 @@ To build the image without Compose: `docker build --target http .` (the `stdio` 
 
 ### Instance config (`config.toml`)
 
-All auth and provider settings live in a host-owned file at `$CRG_CONFIG_DIR/config.toml`, default `~/.crg/config.toml`. MCP clients never see it. `crg config init` writes a starter file (`--force` overwrites), `crg config path` prints its location, `crg config show` prints it (or the template when no file exists), and `crg config get <key>` / `crg config set <key> <value>` read or edit one key without echoing secret values.
+All auth and provider settings live in a host-owned file at `$CRG_CONFIG_DIR/config.toml`, default `~/.n24q02m/crg/config.toml` (legacy `~/.crg/config.toml` is migrated non-destructively on first run). MCP clients never see it. `crg config init` writes a starter file (`--force` overwrites), `crg config path` prints its location, `crg config show` prints it (or the template when no file exists), and `crg config get <key>` / `crg config set <key> <value>` read or edit one key without echoing secret values.
 
 | `[server]` key | Meaning |
 |---|---|
@@ -124,7 +124,7 @@ Each task has an independent cell with `base_url`, `api_key`, and `model`, spoke
 | `[models.embed]` | Cloud embeddings (the model name still comes from `EMBEDDING_MODELS`) |
 | `[models.chat]` | LLM node summaries (`graph(action="summarize")`); the cell's `model` is the summary model |
 
-`api_key` may be left empty in the file and supplied by env instead: `HULL_EMBED_API_KEY`, `HULL_CHAT_API_KEY` (and `HULL_RERANK_API_KEY`, `HULL_JEV_SCORE_API_KEY` for the other two cells in the schema). These keys are host-only; end users never supply them. The same cells apply to stdio, where `~/.crg/config.toml` is read.
+`api_key` may be left empty in the file and supplied by env instead: `HULL_EMBED_API_KEY`, `HULL_CHAT_API_KEY` (and `HULL_RERANK_API_KEY`, `HULL_JEV_SCORE_API_KEY` for the other two cells in the schema). These keys are host-only; end users never supply them. The same cells apply to stdio, where `~/.n24q02m/crg/config.toml` (or legacy `~/.crg/config.toml`) is read.
 
 Client config for an HTTP instance:
 

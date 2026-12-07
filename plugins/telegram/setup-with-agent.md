@@ -56,10 +56,10 @@ uvx --python 3.13 --from n24q02m-telegram telegram auth --phone +15551234567
 
 1. Telegram sends an OTP to the **Telegram app** (not SMS); the user enters it at the prompt.
 2. If the account has 2FA, the user enters the password at the prompt. It is never stored in the environment.
-3. The Telethon session is stored as `~/.telegram/<session_name>.session` (mode 0600), and the credentials are saved to `~/.telegram/config.json`, encrypted with the machine key `~/.telegram/.secret`.
+3. The Telethon session is stored as `~/.n24q02m/telegram/<session_name>.session` (mode 0600), and the credentials are saved to `~/.n24q02m/telegram/config.json`, encrypted with the machine key `~/.n24q02m/telegram/.secret` (legacy `~/.telegram/` is migrated non-destructively).
 4. Check with `telegram status`, then restart the server.
 
-The PreToolUse hook shipped with telegram 4.25.0 does not read `~/.telegram/`. It lets `message`, `chat`, `media` and `contact` calls through only when `TELEGRAM_PHONE` or `TELEGRAM_BOT_TOKEN` is set in its environment or the legacy `~/.config/mcp/config.enc` file exists (`config` and `help` always pass), so also set `TELEGRAM_PHONE` to the same number. Environment variables take precedence over saved credentials. The bundled public Telegram API pair is used by default, so no my.telegram.org registration is needed.
+The PreToolUse hook allows `message`, `chat`, `media` and `contact` calls through when `TELEGRAM_PHONE` or `TELEGRAM_BOT_TOKEN` is set in its environment or saved credentials exist in `~/.n24q02m/telegram/config.json` (or legacy `~/.telegram/config.json` / `~/.config/mcp/config.enc`; `config` and `help` always pass). Environment variables take precedence over saved credentials. The bundled public Telegram API pair is used by default, so no my.telegram.org registration is needed.
 
 ## Option 3: HTTP (self-host)
 

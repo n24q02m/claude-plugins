@@ -38,7 +38,7 @@ Read and return full page content from URLs or local files. Wrapped as external 
 
 `convert` reads only paths inside the allowed directories: by default the server's working directory and its temp directory, or the directories listed in `CONVERT_ALLOWED_DIRS`. `extract_structured` and `agent` need a configured `[models.chat]` cell.
 
-`BROWSER_BACKENDS` selects the page renderer used when extraction escalates (`native`, `browserless`, `invisible`). It does not route `interact`: that action uses native Patchright browser sessions and requires their local runtime. Screenshots from `interact` are saved under `~/.wet/interact/`.
+`BROWSER_BACKENDS` selects the page renderer used when extraction escalates (`native`, `browserless`, `invisible`). It does not route `interact`: that action uses native Patchright browser sessions and requires their local runtime. Screenshots from `interact` are saved under `~/.n24q02m/wet/interact/`.
 
 `diff` requires the web cache enabled (`WET_CACHE=true`). Returns per-URL `change_status` (`new`\|`same`\|`changed`) plus a unified `diff` (empty when unchanged) and `old_fetched_at`/`new_fetched_at` timestamps.
 
@@ -49,13 +49,13 @@ Discover and download media files (images, videos, audio) from web pages. Wrappe
 | Action | Purpose | Key parameters |
 |---|---|---|
 | `list` | Scan a page and return media URLs with metadata | `url` (required), `media_type` (`images`\|`videos`\|`audio`\|`files`\|`all`), `max_items` (default 10) |
-| `download` | Download media files to local storage | `media_urls` (required), `output_dir` (must resolve within the configured download directory, default `~/.wet/downloads`) |
+| `download` | Download media files to local storage | `media_urls` (required), `output_dir` (must resolve within the configured download directory, default `~/.n24q02m/wet/downloads`) |
 
 This server lists and downloads media; vision/audio/video analysis of it is out of scope.
 
 ## config
 
-Server configuration and management, not wrapped as external content. Auth, models, and storage are host-owned: edit `~/.wet/config.toml` and restart the server; there is no setup wizard.
+Server configuration and management, not wrapped as external content. Auth, models, and storage are host-owned: edit `~/.n24q02m/wet/config.toml` and restart the server; there is no setup wizard.
 
 | Action | Purpose | Key parameters |
 |---|---|---|

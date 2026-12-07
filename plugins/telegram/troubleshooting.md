@@ -27,10 +27,10 @@ There is no browser form and no tool that sets credentials. They come from envir
 
 - Run `telegram status` to see what is saved, and `config(action="status")` for what the running server sees. Environment variables win over saved credentials.
 - After `telegram auth`, restart the server. With no credentials at all, the stdio server prints the setup hint to stderr and exits with status 1.
-- The PreToolUse hook shipped with telegram 4.25.0 does not read `~/.telegram/`: it passes only when `TELEGRAM_PHONE` or `TELEGRAM_BOT_TOKEN` is set in its environment or the legacy `~/.config/mcp/config.enc` file exists (`config` and `help` always pass). If you authorized with `telegram auth` and the hook still blocks tool calls, set one of those variables as well.
+- The PreToolUse hook allows calls through when `TELEGRAM_PHONE` or `TELEGRAM_BOT_TOKEN` is set in its environment or saved credentials exist in `~/.n24q02m/telegram/config.json` (or legacy `~/.telegram/config.json` / `~/.config/mcp/config.enc`; `config` and `help` always pass).
 - `telegram auth --phone` is interactive: it needs a terminal to read the OTP and 2FA password.
 - `config(action="set")` only changes `message_limit` and `timeout` for the running server.
-- After an upgrade, `~/.telegram/.secret` must be the 32-byte machine key. A pre-upgrade key renamed to `~/.telegram/.secret.legacy-credential-store` is expected and is never read.
+- After an upgrade, `~/.n24q02m/telegram/.secret` (or legacy `~/.telegram/.secret`) must be the 32-byte machine key. A pre-upgrade key renamed to `.secret.legacy-credential-store` is expected and is never read.
 
 ## Session expired / OTP not received
 
@@ -39,7 +39,7 @@ Re-run `telegram auth --phone <+number>` on the machine that runs the server. Th
 ## HTTP server refuses to start or returns 401
 
 - `auth = "no-auth"` only binds a loopback host; a non-loopback `host` exits with status 2. Use `token` or `multi` for anything else.
-- An invalid `~/.telegram/config.toml` or `users.toml` prints one line to stderr and exits with status 2.
+- An invalid `~/.n24q02m/telegram/config.toml` or `users.toml` prints one line to stderr and exits with status 2.
 - A 401 means the `Authorization: Bearer <token>` header is missing or malformed, or the token matches neither `token_hash` (`token` mode) nor any user in `users.toml` (`multi` mode). A 403 means the matching `multi` user has `enabled = false`, and a 429 means the request rate is over `rpm`. Mint hashes with `telegram token hash`; the server stores only the hash.
 
 ## Transport mismatch / duplicate entries in `/mcp`

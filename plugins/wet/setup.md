@@ -5,7 +5,7 @@ wet is a self-hosted web search, extraction, and library-docs server. It speaks 
 The repo is `n24q02m/wet`; the PyPI package is `n24q02m-wet` and installs three console scripts: `n24q02m-wet` (primary package command), `wet` (short alias), and `wet-mcp` (legacy alias for `uvx wet-mcp` configs; the separate `wet-mcp` PyPI package is a transitional stub that installs `n24q02m-wet`). `wet` is both the control plane and one thin client; a bare invocation prints its usage:
 
 - `wet server start|stop|status` -- run the HTTP server (detached by default, `--foreground` to block).
-- `wet config init|path|show|get|set` -- manage `~/.wet/config.toml`.
+- `wet config init|path|show|get|set` -- manage `~/.n24q02m/wet/config.toml`.
 - `wet token hash` -- print the `scrypt$...` hash for `auth = "token"` (reads the token from stdin or a hidden prompt, never from the command line).
 - `wet users path` -- locate the user store used by `auth = "multi"`.
 - `wet docs list|reindex <library>|import|reembed` -- maintain the docs store; no running server needed.
@@ -27,7 +27,7 @@ Every method needs a running instance.
 
 ## Prerequisites
 
-- **Python 3.13** (3.14+ is not supported) and [`uv`](https://docs.astral.sh/uv/getting-started/installation/), for Methods 1, 2, and 4
+- **Python 3.11–3.14** (`uvx --python 3.13` recommended) and [`uv`](https://docs.astral.sh/uv/getting-started/installation/), for Methods 1, 2, and 4
 - Docker with Compose, for Method 3
 
 ## Start an instance
@@ -44,7 +44,7 @@ Without `--foreground` the server detaches; check it with `wet server status` an
 To write a real config to edit:
 
 ```bash
-uvx --python 3.13 --from n24q02m-wet wet config init   # writes ~/.wet/config.toml; --force overwrites
+uvx --python 3.13 --from n24q02m-wet wet config init   # writes ~/.n24q02m/wet/config.toml; --force overwrites
 ```
 
 > **Search under `uvx`.** A server running from a `uvx` tool environment cannot start a local SearXNG. `search`, `research`, `docs`, and `similar` return an error there only when no backend in `SEARCH_BACKENDS` can run under `uvx`. The default chain `tavily,duckduckgo` always can, because DuckDuckGo is credential-free (see "Search backends").
@@ -61,7 +61,7 @@ docker compose up --build -d
 
 `docker-compose.yml` publishes only on `127.0.0.1`, keeps state in the `wet-data` and `wet-home` volumes, and mounts `docker-config/config.toml` read-only. Inside the container the server binds `0.0.0.0`, so the config **must** use `auth = "token"` or `"multi"` -- `no-auth` refuses that bind.
 
-## Instance config (`~/.wet/config.toml`)
+## Instance config (`~/.n24q02m/wet/config.toml`)
 
 All auth and provider settings live in this host-owned file. MCP clients never see it.
 
@@ -72,14 +72,14 @@ All auth and provider settings live in this host-owned file. MCP clients never s
 | `host`, `port` | Bind address. `WET_HOST` / `WET_PORT` override them. |
 | `auth` | `no-auth` (loopback only), `token` (one shared Bearer token), or `multi` (per-user tokens and namespaces via the users file) |
 | `token_hash` | `scrypt$...` hash of the shared token. There is no plaintext token field. |
-| `users_file` | User store for `auth = "multi"`; default `~/.wet/users.toml` (`wet users path` prints it) |
+| `users_file` | User store for `auth = "multi"`; default `~/.n24q02m/wet/users.toml` (`wet users path` prints it) |
 | `rpm` | Optional rate limit for shared mode |
 
 | `auth` | Bind allowed | Who can read the data |
 |---|---|---|
 | `no-auth` (default) | loopback only | Only your OS user |
 | `token` | any | Anyone holding the shared token |
-| `multi` | any | Each token holder gets a separate namespace under `~/.wet/subs/<sub>/` |
+| `multi` | any | Each token holder gets a separate namespace under `~/.n24q02m/wet/subs/<sub>/` |
 
 ### Token setup (`auth = "token"`)
 
@@ -188,7 +188,7 @@ Other remote clients connect the same way. claude.ai web adds the instance as a 
 
 ## Backup and migration
 
-Server state lives under `~/.wet/` (in the `wet-home` and `wet-data` volumes for compose): `config.toml`, the SQLite (WAL) docs index `docs.db`, the web cache, and downloads. The server has no embedded sync; back up or move the directory with `rclone` or any file tool while the server is stopped. `wet docs import` loads a Cloudflare D1 SQL export into `docs.db`.
+Server state lives under `~/.n24q02m/wet/` (in the `wet-home` and `wet-data` volumes for compose): `config.toml`, the SQLite (WAL) docs index `docs.db`, the web cache, and downloads. The server has no embedded sync; back up or move the directory with `rclone` or any file tool while the server is stopped. `wet docs import` loads a Cloudflare D1 SQL export into `docs.db`.
 
 ## Environment variables
 
@@ -216,8 +216,8 @@ Most settings live in `config.toml`. The server host also reads:
 | `RESPECT_ROBOTS_TXT` | `false` | Honor `robots.txt` when fetching |
 | `WET_CACHE` | `true` | Web cache for search, extract, and diff |
 | `CACHE_DIR` | `~/.wet` | Cache and state directory |
-| `DOCS_DB_PATH` | `~/.wet/docs.db` | Docs index location |
-| `DOWNLOAD_DIR` | `~/.wet/downloads` | Where `media(action="download")` may write |
+| `DOCS_DB_PATH` | `~/.n24q02m/wet/docs.db` | Docs index location |
+| `DOWNLOAD_DIR` | `~/.n24q02m/wet/downloads` | Where `media(action="download")` may write |
 | `TOOL_TIMEOUT` | `120` | Per-call timeout in seconds |
 | `RERANK_ENABLED` | `true` | Toggle reranking |
 | `RERANK_TOP_N` | `10` | Results kept after reranking |

@@ -19,7 +19,7 @@ Runs over stdio by default (single user, credentials from an accounts file or en
 
 ## Configuration
 
-Needs IMAP/SMTP credentials for one or more accounts, supplied in an accounts file (`EMAIL_ACCOUNTS_FILE`, default `~/.email/accounts.toml`) or as `EMAIL_CREDENTIALS` (or `EMAIL_USER` + `EMAIL_APP_PASSWORD`) in the server environment. Most providers require an app-specific password rather than your login password. Outlook/Hotmail/Live accounts can instead sign in once with `email auth outlook <address>` (OAuth device code). Use placeholders in shared config and never commit real credentials. Full walkthrough in [setup](/servers/email/setup/).
+Needs IMAP/SMTP credentials for one or more accounts, supplied in an accounts file (`EMAIL_ACCOUNTS_FILE`, default `~/.n24q02m/email/accounts.toml`) or as `EMAIL_CREDENTIALS` (or `EMAIL_USER` + `EMAIL_APP_PASSWORD`) in the server environment. Most providers require an app-specific password rather than your login password. Outlook/Hotmail/Live accounts can instead sign in once with `email auth outlook <address>` (OAuth device code). Use placeholders in shared config and never commit real credentials. Full walkthrough in [setup](/servers/email/setup/).
 
 ## Next steps
 

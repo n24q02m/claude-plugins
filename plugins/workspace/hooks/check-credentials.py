@@ -47,7 +47,10 @@ except ImportError:
         return data
 
 SERVER_NAME = "workspace"
-CREDENTIAL_KEYS = ["GOOGLE_OAUTH_CLIENT_ID"]
+CREDENTIAL_KEYS = [
+    "GOOGLE_OAUTH_CLIENT_ID",
+    "CLAUDE_PLUGIN_OPTION_GOOGLE_OAUTH_CLIENT_ID",
+]
 # Per-user account store: current directory first, then the two pre-rename layouts.
 STORE_DIRS = (".workspace", ".better-workspace", ".better-workspace-mcp")
 EXEMPT_SUFFIXES = ("__setup", "__help", "__config", "__time")
@@ -58,11 +61,27 @@ def _is_configured() -> bool:
         if os.environ.get(k):
             return True
     home = os.path.expanduser("~")
-    for p in (home + "/.config/mcp/config.enc", os.path.join(home, ".config", "mcp", "config.enc")):
-        if os.path.exists(p):
-            return True
+    n24_home = os.environ.get("N24Q02M_HOME")
+    candidates = []
+    if n24_home:
+        candidates.extend(
+            (
+                os.path.join(n24_home, "workspace", "config.json"),
+                f"{n24_home}/workspace/config.json",
+            )
+        )
+    candidates.extend(
+        (
+            os.path.join(home, ".n24q02m", "workspace", "config.json"),
+            home + "/.n24q02m/workspace/config.json",
+            home + "/.config/mcp/config.enc",
+            os.path.join(home, ".config", "mcp", "config.enc"),
+        )
+    )
     for store_dir in STORE_DIRS:
-        if os.path.exists(os.path.join(home, store_dir, "config.json")):
+        candidates.append(os.path.join(home, store_dir, "config.json"))
+    for p in candidates:
+        if os.path.exists(p):
             return True
     return False
 

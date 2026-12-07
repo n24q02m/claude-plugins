@@ -12,9 +12,9 @@ uvx --python 3.13 --from n24q02m-wet==<X.Y.ZbN> wet server start
 
 Replace `<X.Y.ZbN>` with the exact beta version (for example, the value shown on the package's release history). Replace `==<X.Y.ZbN>` with `@latest` to return to the latest stable release. Without a version, `uvx` does not check for a newer release and keeps using a version it already cached.
 
-## Server fails to start on Python 3.14+
+## Server fails to start on unsupported Python
 
-wet requires **Python 3.13**. Always pin the interpreter:
+wet supports **Python 3.11–3.14** (`>=3.11.5,<3.15`). Pin a supported interpreter (for example 3.13):
 
 ```sh
 uvx --python 3.13 --from n24q02m-wet wet server start
@@ -36,7 +36,7 @@ The server stores only `token_hash`; clients must send the **plaintext** token a
 
 ## Server refuses to bind (no-auth)
 
-`auth = "no-auth"` is loopback-only and refuses any other bind address. For a container or a reachable host, set `auth = "token"` or `"multi"` in `~/.wet/config.toml`.
+`auth = "no-auth"` is loopback-only and refuses any other bind address. For a container or a reachable host, set `auth = "token"` or `"multi"` in `~/.n24q02m/wet/config.toml`.
 
 ## First run is slow / downloads a lot
 
@@ -68,7 +68,7 @@ Changing the `[models.embed]` model makes existing vectors unusable, and the ser
 
 ## LLM-backed features return an error or are disabled
 
-`expand`, `extract_structured`, and `extract(action="agent")` need a working `[models.chat]` cell; without one, `similar` falls back to the page title for its keywords. Set its `api_key` in `~/.wet/config.toml` or through `HULL_CHAT_API_KEY` (or `OPENROUTER_API_KEY` for the default OpenRouter `base_url`) on the server host, then restart.
+`expand`, `extract_structured`, and `extract(action="agent")` need a working `[models.chat]` cell; without one, `similar` falls back to the page title for its keywords. Set its `api_key` in `~/.n24q02m/wet/config.toml` or through `HULL_CHAT_API_KEY` (or `OPENROUTER_API_KEY` for the default OpenRouter `base_url`) on the server host, then restart.
 
 ## `convert` rejects a path
 

@@ -11,7 +11,7 @@ In HTTP `multi` auth mode, one deployed server serves several users without mixi
 2. You list the users in the server's users file, one entry per user with the token hash, an `enabled` flag and the namespace they map to:
 
    ```toml
-   # ~/.telegram/users.toml (path is set by `[server] users_file`)
+   # ~/.n24q02m/telegram/users.toml (path is set by `[server] users_file`)
    [users.alice]
    token_hash = "scrypt$..."
    enabled = true
@@ -37,7 +37,7 @@ The server's setup page says which one applies.
 Start the server with `--http` (or `MCP_TRANSPORT=http`) and configure `[server]` in its config file, for example:
 
 ```toml
-# ~/.telegram/config.toml
+# ~/.n24q02m/telegram/config.toml
 [server]
 host = "127.0.0.1"   # default; keep loopback and put a reverse proxy in front
 port = 8000
