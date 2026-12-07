@@ -12,7 +12,7 @@ It reports the pid, the lock, and whether HTTP is up on the configured port (def
 
 ## Step 2: Start an instance
 
-Python 3.13 is required (3.14+ is not supported).
+Python 3.11–3.14 is supported (`uvx --python 3.13` recommended).
 
 **Local, no-auth (loopback only):**
 
@@ -29,7 +29,7 @@ This detaches and binds `127.0.0.1:8000` with `auth = "no-auth"`, which refuses 
 3. Put only the printed `scrypt$...` value in `token_hash` in `docker-config/config.toml`. Never write the plaintext token into a file that could be committed; hand it to the user or the client config only.
 4. Run `docker compose up --build -d`. The endpoint is `http://127.0.0.1:8000/mcp` (change the host port with `WET_PORT`).
 
-**Provider cells:** embedding, reranking, and LLM tasks use `[models.*]` cells in `~/.wet/config.toml`. Ask the user which models and keys to use; do not pick a paid provider on their behalf. With no embed/rerank key, wet uses local ONNX models; with no chat key, the LLM-backed features are off.
+**Provider cells:** embedding, reranking, and LLM tasks use `[models.*]` cells in `~/.n24q02m/wet/config.toml`. Ask the user which models and keys to use; do not pick a paid provider on their behalf. With no embed/rerank key, wet uses local ONNX models; with no chat key, the LLM-backed features are off.
 
 ## Step 3: Register the instance with the client
 

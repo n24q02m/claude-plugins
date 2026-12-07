@@ -16,7 +16,7 @@ This plugin supports 3 install methods. Pick the one that matches your use case:
 
 ## Prerequisites
 
-- **Node.js** >= 24.22.3 (Method 1 and the `email auth` command)
+- **Node.js** >= 22.13.0 (Method 1 and the `email auth` command)
 - Docker (Methods 2 and 3)
 - An email account with an App Password enabled (Gmail, Yahoo, iCloud, Zoho), or an Outlook/Hotmail/Live account (App Password, or the OAuth device-code sign-in with the bundled public client)
 
@@ -200,7 +200,7 @@ npx @n24q02m/email auth outlook you@outlook.com
 1. The CLI prints a device code and a Microsoft login URL.
 2. Open the URL in a browser and enter the code.
 3. Sign in and authorize the app.
-4. Tokens are saved to `~/.email/tokens.json` (mode 0600 on POSIX; `/data/.email/tokens.json` in Docker). With `--user <namespace>` they go to that HTTP multi-user namespace instead. Sign out with `email logout [<address>]`.
+4. Tokens are saved to `~/.n24q02m/email/tokens.json` (mode 0600 on POSIX; `/data/.n24q02m/email/tokens.json` in Docker). With `--user <namespace>` they go to that HTTP multi-user namespace instead. Sign out with `email logout [<address>]`.
 
 A token file from an earlier release (`~/.better-email-mcp/tokens.json`) is copied forward on the next start; the old file is left in place.
 
@@ -231,7 +231,7 @@ With two or more enabled accounts, `messages` search and `folders` list fan out 
 
 ### Accounts file
 
-For more than a couple of mailboxes, point `EMAIL_ACCOUNTS_FILE` at a TOML file. When it is unset, `~/.email/accounts.toml` is used if it exists; `EMAIL_ACCOUNTS_FILE=off` (or `none`/`false`/`0`) disables the lookup.
+For more than a couple of mailboxes, point `EMAIL_ACCOUNTS_FILE` at a TOML file. When it is unset, `~/.n24q02m/email/accounts.toml` (or legacy `~/.email/accounts.toml`) is used if it exists; `EMAIL_ACCOUNTS_FILE=off` (or `none`/`false`/`0`) disables the lookup.
 
 ```toml
 [accounts.personal]
@@ -271,7 +271,7 @@ EMAIL_CREDENTIALS=user@custom.com:password:localhost:1993
 
 | Variable | Required | Default | Description |
 |:---------|:---------|:--------|:------------|
-| `EMAIL_ACCOUNTS_FILE` | Alternative | `~/.email/accounts.toml` when it exists | Path to the accounts file; wins over `EMAIL_CREDENTIALS` and `EMAIL_USER`. `off`, `none`, `false` or `0` disables the lookup. |
+| `EMAIL_ACCOUNTS_FILE` | Alternative | `~/.n24q02m/email/accounts.toml` when it exists | Path to the accounts file; wins over `EMAIL_CREDENTIALS` and `EMAIL_USER`. `off`, `none`, `false` or `0` disables the lookup. |
 | `EMAIL_CREDENTIALS` | Alternative | -- | `email:app-password` per account, comma-separated for multiple accounts. Optional custom IMAP host/port: `email:password:imap_host:imap_port`. |
 | `EMAIL_USER` | Alternative (single account) | -- | Email address; used with `EMAIL_APP_PASSWORD`. |
 | `EMAIL_APP_PASSWORD` | Alternative (single account) | -- | App password (Gmail/Yahoo/iCloud) or Outlook App Password; used with `EMAIL_USER`. |

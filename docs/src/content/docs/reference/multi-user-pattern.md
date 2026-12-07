@@ -29,19 +29,19 @@ Multi-user is the HTTP `multi` auth mode. One self-hosted server serves several 
 
 ## Storage layout
 
-Credentials are encrypted at rest and kept per namespace under the server's data directory (`~/.<server>/`):
+Credentials are encrypted at rest and kept per namespace under the server's data directory (`~/.n24q02m/<server>/`):
 
 ```
-~/.telegram/config.json                  # default namespace (stdio, no-auth, token)
-~/.telegram/subs/alice/config.json       # namespace "alice" (multi)
-~/.telegram/subs/bob/config.json         # namespace "bob"   (multi)
+~/.n24q02m/telegram/config.json                  # default namespace (stdio, no-auth, token)
+~/.n24q02m/telegram/subs/alice/config.json       # namespace "alice" (multi)
+~/.n24q02m/telegram/subs/bob/config.json         # namespace "bob"   (multi)
 ```
 
 Different namespaces never read each other's files, and different servers keep separate data directories.
 
 ## What's in a stored entry
 
-An encrypted blob with the credential payload (AES-256-GCM). The key is a machine key in `~/.<server>/.secret` (owner-only permissions); for `workspace` over HTTP it is derived from the `CREDENTIAL_SECRET` environment variable, and the server refuses to start without it. Session files, where a server has them (Telegram), sit beside the entry with `600` permissions.
+An encrypted blob with the credential payload (AES-256-GCM). The key is a machine key in `~/.n24q02m/<server>/.secret` (owner-only permissions); for `workspace` over HTTP it is derived from the `CREDENTIAL_SECRET` environment variable, and the server refuses to start without it. Session files, where a server has them (Telegram), sit beside the entry with `600` permissions.
 
 ## Operating a multi deployment
 

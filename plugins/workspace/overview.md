@@ -1,8 +1,6 @@
 # Workspace MCP -- Overview
 
-> **Archived (2026-09-13).** The workspace repository is no longer maintained; its README recommends the official Google Workspace APIs instead. Existing installations keep working but receive no updates or support.
-
-Google Workspace for AI agents -- ten Google API domains, local time helpers, and multi-account OAuth through composite tools. Sheets and People provide read-only access; write operations are available where the upstream API and tool action support them.
+Google Workspace for AI agents -- ten Google API domains, local time helpers, and multi-account OAuth through composite tools. People provides read-only access; write operations are supported across the other domains where noted.
 
 ## What it does
 
@@ -10,7 +8,7 @@ Google Workspace for AI agents -- ten Google API domains, local time helpers, an
 - **Drive**: search files, create and find folders, move, rename, trash, download (stdio only), and read comments.
 - **Calendar**: list calendars and events, create, update, delete, respond to invites, and find free time.
 - **Gmail**: search, read, send, draft, modify labels on messages and threads, download attachments.
-- **Sheets**: read a sheet, a range, or its metadata (read-only).
+- **Sheets**: create spreadsheets, read values and metadata, update ranges, append rows, clear ranges, and add sheets.
 - **Slides**: 19 actions across deck structure, text, shapes, images, tables, and speaker notes.
 - **Tasks, Chat, People, Forms**: task lists and tasks; spaces, threads, and DMs; profile lookups; form creation, questions, and responses.
 - **Time**: local date, time, and timezone helpers that need no Google account.
@@ -35,7 +33,7 @@ Needs a Google OAuth client you create yourself, supplied as `GOOGLE_OAUTH_CLIEN
 
 ## Distribution and license
 
-The npm package is [`@n24q02m/workspace`](https://www.npmjs.com/package/@n24q02m/workspace) (Node >= 24.21.0). Select a published version from the [release history](https://github.com/n24q02m/workspace/releases); package releases and self-hosted HTTP deployments are separate surfaces.
+The npm package is [`@n24q02m/workspace`](https://www.npmjs.com/package/@n24q02m/workspace) (Node >= 22.13.0). Select a published version from the [release history](https://github.com/n24q02m/workspace/releases); package releases and self-hosted HTTP deployments are separate surfaces.
 
 Like the rest of the stack, this server is **Apache-2.0** -- here from the start, because it vendors Apache-2.0 code from [gemini-cli-extensions/workspace](https://github.com/gemini-cli-extensions/workspace) and carries that license across the repo.
 

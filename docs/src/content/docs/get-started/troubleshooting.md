@@ -27,13 +27,13 @@ Symptom: server fails with "Another instance is running" but no process exists.
 Find the lock:
 
 ```sh
-ls ~/.config/<server-name>/*.lock
+ls ~/.n24q02m/<server-name>/*.lock   # legacy installs may use ~/.config/<server-name>/*.lock
 ```
 
 Delete it:
 
 ```sh
-rm ~/.config/<server-name>/*.lock
+rm ~/.n24q02m/<server-name>/*.lock
 ```
 
 Restart your client.

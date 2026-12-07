@@ -42,7 +42,7 @@ Every `limit` parameter is clamped to 1-100.
 
 ## config
 
-Server status and runtime settings. Auth, bind address, and provider cells live in the host-owned `~/.mnemo/config.toml` and are not editable through this tool.
+Server status and runtime settings. Auth, bind address, and provider cells live in the host-owned `~/.n24q02m/mnemo/config.toml` and are not editable through this tool.
 
 | Action | Purpose | Key parameters |
 |---|---|---|
