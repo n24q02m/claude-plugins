@@ -1,6 +1,6 @@
 # WET (Web Extended Toolkit) -- Agent Setup Guide
 
-Give this file to your AI agent so it can set up wet for you. wet is a self-hosted MCP server that speaks Streamable HTTP only (a single `/mcp` endpoint); there is no stdio transport and no hosted public instance. The agent starts an instance, then registers its URL with your client.
+Give this file to your AI agent so it can set up wet for you. wet is a self-hosted MCP server that speaks stdio (`wet mcp`) and Streamable HTTP (a single `/mcp` endpoint; `wet mcp --http` or `wet server start`); there is no hosted public instance. The Claude Code plugin registers an HTTP entry, so the agent starts an HTTP instance, then registers its URL with your client. A client that prefers stdio can launch `wet mcp` itself (see the end of Step 3); under a `uvx` stdio tool environment SearXNG cannot run locally, which the default `tavily,duckduckgo` search chain does not need.
 
 ## Step 1: Check for a running instance
 
@@ -12,7 +12,7 @@ It reports the pid, the lock, and whether HTTP is up on the configured port (def
 
 ## Step 2: Start an instance
 
-Python 3.11–3.14 is supported (`uvx --python 3.13` recommended).
+Python 3.11.5–3.14 is supported (`>=3.11.5,<3.15`; `uvx --python 3.13` recommended).
 
 **Local, no-auth (loopback only):**
 
@@ -40,7 +40,7 @@ This detaches and binds `127.0.0.1:8000` with `auth = "no-auth"`, which refuses 
 /plugin install wet@n24q02m-plugins
 ```
 
-The plugin installs six skills, a SessionStart hook, and an HTTP MCP entry that connects to `WET_URL` (default `http://127.0.0.1:8000/mcp`; set `WET_TOKEN` for a token-auth instance). wet is HTTP-only, so the plugin never launches a server: complete Step 2 first, otherwise `/mcp` shows `plugin:wet:wet` as failed (connection refused). If the instance listens on another port, set `WET_URL` accordingly. Do not also register the same URL with `claude mcp add`.
+The plugin installs six skills, a SessionStart hook, and an HTTP MCP entry that connects to `WET_URL` (default `http://127.0.0.1:8000/mcp`; set `WET_TOKEN` for a token-auth instance). The plugin's MCP entry is HTTP, so the plugin never launches a server: complete Step 2 first, otherwise `/mcp` shows `plugin:wet:wet` as failed (connection refused). If the instance listens on another port, set `WET_URL` accordingly. Do not also register the same URL with `claude mcp add`.
 
 **Claude Code without the plugin:**
 
@@ -64,6 +64,14 @@ claude mcp add --transport http wet http://127.0.0.1:8000/mcp
 ```
 
 Drop `headers` for a `no-auth` instance. For a remote host behind TLS, use `https://<your-host>/mcp`.
+
+**Stdio instead of a running instance (no plugin, one client):** the client launches the server itself, so Steps 1 and 2 are not needed:
+
+```bash
+claude mcp add wet -- uvx --python 3.13 --from n24q02m-wet wet mcp
+```
+
+Other clients take the same command in their stdio MCP settings. Do not combine it with the plugin or an HTTP entry for the same instance.
 
 ## Step 4: Verify
 
