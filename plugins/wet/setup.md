@@ -1,9 +1,10 @@
 # WET (Web Extended Toolkit) -- Manual Setup Guide
 
-wet is a self-hosted web search, extraction, and library-docs server. It speaks **Streamable HTTP only** on a single `/mcp` endpoint -- there is no stdio transport and no hosted public instance. You run one instance (locally or on a host you control) and point MCP clients at it.
+wet is a self-hosted web search, extraction, and library-docs server. It speaks **stdio** (`wet mcp`, launched by the MCP client) and **Streamable HTTP** on a single `/mcp` endpoint (`wet mcp --http`, or the detached `wet server start`); there is no hosted public instance. The plugin and the URL-based methods below connect to a running HTTP instance (locally or on a host you control); a single client can instead launch the stdio server itself (Method 2).
 
 The repo is `n24q02m/wet`; the PyPI package is `n24q02m-wet` and installs three console scripts: `n24q02m-wet` (primary package command), `wet` (short alias), and `wet-mcp` (legacy alias for `uvx wet-mcp` configs; the separate `wet-mcp` PyPI package is a transitional stub that installs `n24q02m-wet`). `wet` is both the control plane and one thin client; a bare invocation prints its usage:
 
+- `wet mcp` -- run the MCP server over stdio (the default); `wet mcp --http` (optionally with `--host` / `--port`) runs it over Streamable HTTP in the foreground.
 - `wet server start|stop|status` -- run the HTTP server (detached by default, `--foreground` to block).
 - `wet config init|path|show|get|set` -- manage `~/.n24q02m/wet/config.toml`.
 - `wet token hash` -- print the `scrypt$...` hash for `auth = "token"` (reads the token from stdin or a hidden prompt, never from the command line).
@@ -17,17 +18,17 @@ The repo is `n24q02m/wet`; the PyPI package is `n24q02m-wet` and installs three 
 | Method | What runs where | Best for |
 |---|---|---|
 | **1. Plugin (skills + HTTP entry)** | Claude Code plugin installs six skills, a SessionStart hook, and an HTTP entry pointing at `WET_URL`; you start the instance yourself | Claude Code users who want the skills |
-| **2. Local server + `claude mcp add`** | `wet server start` on your machine | Any MCP client, no plugin |
+| **2. Local server + `claude mcp add`** | `wet server start` on your machine (HTTP), or `wet mcp` launched by the client (stdio) | Any MCP client, no plugin |
 | **3. docker compose (token auth)** | Always-on container, published on loopback | One instance shared across sessions and clients |
 | **4. Remote host** | Your instance behind a TLS proxy at `https://<your-host>/mcp` | Multi-device, claude.ai web (conditions below), team use |
 
-Every method needs a running instance.
+Methods 1, 3, and 4 need a running HTTP instance. Method 2 can run either transport.
 
 > **Pick one registration per client.** Claude Code matches MCP servers by **endpoint** (URL), not by name. If you use the plugin (Method 1), do not also run `claude mcp add` for the same URL.
 
 ## Prerequisites
 
-- **Python 3.11–3.14** (`uvx --python 3.13` recommended) and [`uv`](https://docs.astral.sh/uv/getting-started/installation/), for Methods 1, 2, and 4
+- **Python 3.11.5–3.14** (`requires-python = ">=3.11.5,<3.15"`; `uvx --python 3.13` recommended) and [`uv`](https://docs.astral.sh/uv/getting-started/installation/), for Methods 1, 2, and 4
 - Docker with Compose, for Method 3
 
 ## Start an instance
@@ -134,7 +135,7 @@ Every search response includes a `search_backend` trace: requested, attempted, s
 
 ## Method 1: Claude Code plugin
 
-The plugin installs six skills (`compare`, `fact-check`, `lock-project-stack`, `research-topic`, `scrape-batch`, `wet`), a SessionStart hook that warns when indexed docs are stale, and an HTTP MCP entry. wet is HTTP-only: the `wet` command from `n24q02m-wet` is the control-plane CLI, so the plugin does not launch a server. It connects to an instance you started yourself. Two plugin settings:
+The plugin installs six skills (`compare`, `fact-check`, `lock-project-stack`, `research-topic`, `scrape-batch`, `wet`), a SessionStart hook that warns when indexed docs are stale, and an HTTP MCP entry. The plugin's MCP entry is HTTP: it does not launch a server, and connects to an instance you started yourself (`wet server start` or `wet mcp --http`). Two plugin settings:
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -171,6 +172,14 @@ For a token-auth instance, add `--header "Authorization: Bearer <token>"`. Other
 ```
 
 Drop `headers` for a `no-auth` instance.
+
+To let one client launch the server over stdio instead of connecting to a running instance, register the `mcp` subcommand:
+
+```bash
+claude mcp add wet -- uvx --python 3.13 --from n24q02m-wet wet mcp
+```
+
+Other clients take the same command in their stdio MCP settings (`command` `uvx`, `args` `--python 3.13 --from n24q02m-wet wet mcp`). A stdio server inside a `uvx` tool environment cannot run a local SearXNG (see "Search under `uvx`" above). Pick one registration per client: do not combine it with the plugin or an HTTP entry for the same instance.
 
 ## Method 3: docker compose
 

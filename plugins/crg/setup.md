@@ -18,7 +18,7 @@ There is no hosted endpoint. HTTP is self-host only, and the server must have fi
 
 ## Prerequisites
 
-- **Python 3.11–3.14** (`uvx --python 3.13` recommended)
+- **Python 3.11.5–3.14** (`requires-python = ">=3.11.5,<3.15"`; `uvx --python 3.13` recommended)
 - `uv` or `uvx` installed ([docs](https://docs.astral.sh/uv/getting-started/installation/))
 - Docker (optional, for the containerized HTTP setup)
 - A code repository to analyze
