@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """PreToolUse hook: hint when workspace credentials are not configured.
 
-Non-blocking -- the server handles the unconfigured state itself (stdio prints
-a Google consent URL on first run; over HTTP a user's Google account is added on
-the host with `workspace auth --user <namespace>`).
+Non-blocking -- the server handles the unconfigured state itself (stdio starts
+without a Google account and tools that need one return an authenticate hint
+(`workspace auth` or config action=account_add); over HTTP a user's Google account
+is added on the host with `workspace auth --user <namespace>`).
 Google delegated OAuth means there is no static API token: the env vars below
 are the OAuth *client*, not the user's credentials.
 
