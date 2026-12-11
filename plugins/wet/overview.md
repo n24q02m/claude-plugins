@@ -1,6 +1,6 @@
 # WET (Web Extended Toolkit) -- Overview
 
-wet is an open-source, self-hosted MCP server for AI agents: web search, content extraction, and library documentation lookup. It runs as a single HTTP process on a machine you control and exposes five tools to any MCP client.
+wet is an open-source, self-hosted MCP server for AI agents: web search, content extraction, and library documentation lookup. It runs as a process on a machine you control (stdio or Streamable HTTP) and exposes five tools to any MCP client.
 
 ## What it does
 
@@ -17,7 +17,7 @@ Five tools: `search`, `extract`, `media`, `config`, `help`. See the [tools refer
 
 ## Deployment
 
-wet speaks **Streamable HTTP only** on a single `/mcp` endpoint. There is no stdio transport and no hosted public instance: you run one instance and point MCP clients at it.
+wet speaks two transports: **stdio** (`wet mcp`, launched by the MCP client itself) and **Streamable HTTP** on a single `/mcp` endpoint (`wet mcp --http`, or the detached `wet server start`). There is no hosted public instance. The Claude Code plugin registers an HTTP entry, so you run one HTTP instance and point it at that URL. A server started from a `uvx` stdio tool environment cannot run a local SearXNG; see the "Search under `uvx`" note in [setup](/servers/wet/setup/).
 
 - **Local**: `uvx --python 3.13 --from n24q02m-wet wet server start` runs a loopback `no-auth` instance on `http://127.0.0.1:8000/mcp`.
 - **docker compose**: build from the source repo and publish on loopback with token auth.

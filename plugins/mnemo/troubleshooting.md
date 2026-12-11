@@ -14,7 +14,7 @@ Replace `<X.Y.ZbN>` with the exact beta version. Replace the suffix with `@lates
 
 ## Tools do not connect / connection refused
 
-mnemo has no stdio transport: a client can only reach a running instance.
+A client using the HTTP entry (the plugin, or `claude mcp add --transport http`) can only reach a running HTTP instance. A stdio registration (`n24q02m-mnemo mcp`) is launched by the client itself, so for that one check the registered command and the client's MCP log instead.
 
 - Check the instance is up: a `uvx --python 3.13 --from n24q02m-mnemo n24q02m-mnemo` process (default `http://127.0.0.1:8000/mcp`) or the compose stack (default `http://127.0.0.1:8771/mcp`).
 - With the plugin, `MNEMO_URL` must be set to that endpoint, including the `/mcp` path. Without it the skills and hooks install, but the MCP entry has no endpoint. Re-run `/plugin install` or update the plugin's options to set it.

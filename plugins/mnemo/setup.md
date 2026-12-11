@@ -1,10 +1,10 @@
 # Mnemo MCP -- Manual Setup Guide
 
-mnemo is a self-hosted memory server. It speaks **Streamable HTTP only** on a single `/mcp` endpoint -- there is no stdio transport and no hosted public instance. You run one instance (locally or on a host you control) and point MCP clients at it.
+mnemo is a self-hosted memory server. It speaks **stdio** (`n24q02m-mnemo mcp`, launched by the MCP client) and **Streamable HTTP** on a single `/mcp` endpoint (`n24q02m-mnemo mcp --http`, or a bare `n24q02m-mnemo`); there is no hosted public instance. The plugin and the URL-based methods below connect to a running HTTP instance (locally or on a host you control); a single client can instead launch the stdio server itself (Method 2).
 
 The repo is `n24q02m/mnemo`; the PyPI package is `n24q02m-mnemo` (the separate `mnemo-mcp` PyPI package is a transitional stub that installs it). It ships the server plus the `mnemo` memory CLI:
 
-- `n24q02m-mnemo` (also installed as `mnemo-mcp`, a legacy alias for `uvx mnemo-mcp` configs) -- a bare invocation starts the HTTP server; `token-hash`, `token-verify`, `warmup`, `config-init` and `config` run one operator action and exit. `config` covers `init`, `path`, `show`, `get <key>` and `set <key> <value>` on `~/.n24q02m/mnemo/config.toml`.
+- `n24q02m-mnemo` (also installed as `mnemo-mcp`, a legacy alias for `uvx mnemo-mcp` configs) -- `mcp` serves stdio and `mcp --http` (optionally with `--host` / `--port`) serves Streamable HTTP; a bare invocation starts the HTTP server; `token-hash`, `token-verify`, `warmup`, `config-init` and `config` run one operator action and exit. `config` covers `init`, `path`, `show`, `get <key>` and `set <key> <value>` on `~/.n24q02m/mnemo/config.toml`.
 - `mnemo` (also installed as `mnemo-pilot`) -- a CLI over the memory database (`capture`, `recall`, `reflect`, `fetch`, `standing-*`, each taking `--db <path>`). It never starts a server.
 
 ## Method overview
@@ -12,17 +12,17 @@ The repo is `n24q02m/mnemo`; the PyPI package is `n24q02m-mnemo` (the separate `
 | Method | What runs where | Best for |
 |---|---|---|
 | **1. Plugin + running instance** | Claude Code plugin (skills + hooks) connects to your instance via `MNEMO_URL` | Claude Code users who want the skills and hooks |
-| **2. Local server + `claude mcp add`** | `uvx --python 3.13 --from n24q02m-mnemo n24q02m-mnemo` on your machine | Any MCP client, no plugin |
+| **2. Local server + `claude mcp add`** | `uvx --python 3.13 --from n24q02m-mnemo n24q02m-mnemo` on your machine (HTTP), or the same command with `mcp` appended, launched by the client (stdio) | Any MCP client, no plugin |
 | **3. docker compose (token auth)** | Always-on container, published on loopback | One instance shared across sessions and clients |
 | **4. Remote host** | Your instance behind a TLS proxy at `https://<your-host>/mcp` | Multi-device, claude.ai web (conditions below), team use |
 
-Every method needs a running instance -- Method 1 only changes how Claude Code connects to it.
+Methods 1, 3, and 4 need a running HTTP instance -- Method 1 only changes how Claude Code connects to it. Method 2 can run either transport.
 
 > **Pick one registration per client.** Claude Code matches MCP servers by **endpoint** (URL), not by name. If you install the plugin (Method 1) *and* `claude mcp add` an entry for the same instance, both load and `/mcp` shows duplicates. With the plugin installed, set `MNEMO_URL` instead of adding a manual entry.
 
 ## Prerequisites
 
-- **Python 3.11–3.14** (`uvx --python 3.13` recommended) and [`uv`](https://docs.astral.sh/uv/getting-started/installation/), for Methods 1, 2, and 4
+- **Python 3.11.5–3.14** (`requires-python = ">=3.11.5,<3.15"`; `uvx --python 3.13` recommended) and [`uv`](https://docs.astral.sh/uv/getting-started/installation/), for Methods 1, 2, and 4
 - Docker with Compose, for Method 3
 
 ## Start an instance
@@ -151,6 +151,14 @@ For a token-auth instance, add `--header "Authorization: Bearer <token>"`. Other
 ```
 
 Drop `headers` for a `no-auth` instance.
+
+To let one client launch the server over stdio instead of connecting to a running instance, register the `mcp` subcommand:
+
+```bash
+claude mcp add mnemo -- uvx --python 3.13 --from n24q02m-mnemo n24q02m-mnemo mcp
+```
+
+Other clients take the same command in their stdio MCP settings (`command` `uvx`, `args` `--python 3.13 --from n24q02m-mnemo n24q02m-mnemo mcp`). Pick one registration per client: do not combine it with the plugin or an HTTP entry for the same instance.
 
 ## Method 3: docker compose
 

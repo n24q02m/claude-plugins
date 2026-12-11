@@ -2,7 +2,7 @@
 
 > Give this file to your AI agent to set up n24q02m-mnemo.
 
-mnemo is a self-hosted memory server that speaks **Streamable HTTP only** on a single `/mcp` endpoint. There is no stdio transport and no hosted public instance: the agent starts (or finds) an instance, then registers its endpoint with the client. Full reference: the [manual setup guide](/servers/mnemo/setup/).
+mnemo is a self-hosted memory server that speaks **stdio** (`n24q02m-mnemo mcp`) and **Streamable HTTP** on a single `/mcp` endpoint (`n24q02m-mnemo mcp --http`, or a bare `n24q02m-mnemo`). There is no hosted public instance. The Claude Code plugin registers an HTTP entry, so the agent starts (or finds) an HTTP instance, then registers its endpoint with the client; a client that prefers stdio can launch `n24q02m-mnemo mcp` itself (see the end of Step 3). Full reference: the [manual setup guide](/servers/mnemo/setup/).
 
 ## Step 1: Check for a running instance
 
@@ -10,7 +10,7 @@ Ask the user whether a mnemo instance already runs (a compose stack, a remote ho
 
 ## Step 2: Start an instance
 
-Requires Python 3.11–3.14 (`uvx --python 3.13` recommended) and `uv`.
+Requires Python 3.11.5–3.14 (`>=3.11.5,<3.15`; `uvx --python 3.13` recommended) and `uv`.
 
 **Local, single user (no-auth, loopback only):**
 
@@ -76,6 +76,14 @@ claude mcp add --transport http mnemo http://127.0.0.1:8000/mcp
 ```
 
 Drop `headers` for a `no-auth` instance. For a remote instance, use `https://<your-host>/mcp` behind a TLS proxy, with `auth = "token"` or `"multi"`.
+
+**Stdio instead of a running instance (no plugin, one client):** the client launches the server itself, so Steps 1 and 2 are not needed:
+
+```bash
+claude mcp add mnemo -- uvx --python 3.13 --from n24q02m-mnemo n24q02m-mnemo mcp
+```
+
+Other clients take the same command in their stdio MCP settings. Do not combine it with the plugin or an HTTP entry for the same instance.
 
 ## Step 4: Verify
 
