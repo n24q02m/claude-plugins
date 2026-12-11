@@ -1,18 +1,17 @@
 ---
 name: wet
-description: "Vận hành wet — MCP server (stdio qua `wet mcp`, Streamable HTTP qua `wet mcp --http` hoặc `wet server start`) qua CLI control plane `wet`: start/stop/status server, fetch docs web & library docs (web scraping, library-docs, crawl4ai, searxng), warmup cache. Không có auth/logout."
+description: "Vận hành wet — MCP server HTTP-only (Streamable HTTP) qua CLI control plane `wet`: start/stop/status server, fetch docs web & library docs (web scraping, library-docs, crawl4ai, searxng), warmup cache. Không có stdio mode, không có auth/logout."
 ---
 
 # wet — HTTP MCP server + control-plane CLI
 
-wet là MCP server có hai transport: stdio (`wet mcp`, mặc định) và Streamable HTTP
-(`wet mcp --http` hoặc `wet server start`, tại `http://127.0.0.1:8000/mcp`). CLI `wet` là
-control plane cộng một consumer mỏng. Chạy `wet` không subcommand chỉ in usage (rc 0).
-Plugin Claude Code đăng ký một HTTP entry nên không tự spawn wet: phải chạy sẵn instance HTTP.
+wet là MCP server HTTP-only: `wet server start` phục vụ Streamable HTTP tại
+`http://127.0.0.1:8000/mcp`. CLI `wet` là control plane cộng một consumer mỏng. Chạy `wet`
+không subcommand chỉ in usage (rc 0) — không có passthrough stdio, không có `--http`, và
+client không tự spawn wet như subprocess.
 
 ## Lệnh chính
 - `wet --help` — xem toàn bộ subcommands; `wet -V` — in phiên bản
-- `wet mcp [--http] [--host H] [--port P]` — chạy MCP server: stdio mặc định, `--http` cho Streamable HTTP (foreground)
 - `wet server start|stop|status` — vòng đời server HTTP (`start`: detached, `--foreground` để giữ tiến trình; `status`: pid/lock/HTTP liveness)
 - `wet config init|path|show|get|set` — cấu hình `~/.wet/config.toml` (`get`/`set` dùng key dạng `server.port`)
 - `printf '%s' "$TOKEN" | wet token hash` — đọc token từ stdin (hoặc prompt ẩn khi chạy trên terminal; token đưa qua argv bị từ chối vì sẽ nằm trong shell history) rồi in scrypt hash để dán vào `[server] token_hash` (mode `token`) hoặc `token_hash` của user trong `users.toml` (mode `multi`)
