@@ -22,7 +22,7 @@ uvx --python 3.13 --from n24q02m-wet wet server start
 
 ## Connection refused / no tools in `/mcp`
 
-wet has no stdio mode: the client must reach a running HTTP instance. Check it:
+In HTTP/plugin mode (`WET_URL`), the client must reach a running HTTP instance (or configure `wet mcp` directly for local stdio). Check the HTTP instance:
 
 ```sh
 wet server status
@@ -80,7 +80,7 @@ Docs discovery calls the GitHub API, limited to 60 requests per hour without a t
 
 ## Transport mismatch / duplicate entries in `/mcp`
 
-Claude Code matches MCP servers by **endpoint** (URL), not by name. Do not register the same instance twice: if the plugin's `WET_URL` already points at it, skip `claude mcp add`. A failed `plugin:wet:wet` entry means nothing answers at `WET_URL`: wet is HTTP-only and the plugin does not start a server, so run `wet server start` (or fix `WET_URL`/`WET_TOKEN`) and restart Claude Code. See [setup](/servers/wet/setup/) for the full method matrix.
+Claude Code matches MCP servers by **endpoint** (URL), not by name. Do not register the same instance twice: if the plugin's `WET_URL` already points at it, skip `claude mcp add`. A failed `plugin:wet:wet` entry means nothing answers at `WET_URL`: the plugin connects over HTTP and does not start a server automatically, so run `wet server start` (or fix `WET_URL`/`WET_TOKEN`, or run `wet doctor --json`) and restart Claude Code. See [setup](/servers/wet/setup/) for the full method matrix.
 
 ## Filing a bug
 

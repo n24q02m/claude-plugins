@@ -39,7 +39,7 @@ Claude Code prompts for both values (declared in `userConfig`; sensitive ones go
 | `GOOGLE_OAUTH_CLIENT_ID` | Required |
 | `GOOGLE_OAUTH_CLIENT_SECRET` | Required |
 
-Restart Claude Code. On the **first run** the server prints `Google authorization required. Open <url> in a browser to continue.` on stderr and waits for the consent before it serves MCP; the user opens that URL on the same machine, approves once, and the refresh token is stored encrypted locally (`~/.n24q02m/workspace/config.json`).
+Restart Claude Code. `time`, `config`, and `help` answer immediately with no Google account; to authorize an account, run `workspace auth` (or call `config(action="account_add")` over stdio), which prints `Google authorization required. Open <url> in a browser to continue.` and starts a temporary loopback consent server. The user opens that URL on the same machine and approves once, and the refresh token is stored encrypted locally (`~/.n24q02m/workspace/config.json`).
 
 Equivalent manual config for any MCP client (Node >= 22.13.0):
 
@@ -134,7 +134,8 @@ It prints the Google consent URL on stderr and `Added <email>` once the consent 
 | `MCP_TRANSPORT` | No | `stdio` | `http` selects HTTP mode (`--http` / `TRANSPORT_MODE=http` equivalent). |
 | `CREDENTIAL_SECRET` | Yes (http) | -- | Persistent secret deriving per-user credential-encryption keys. Required at HTTP startup. |
 | `WORKSPACE_USERS_FILE` | No | `~/.hull/users.toml` (hull default) | Users file mapping each bearer token to a user namespace (http mode). The file must exist. |
-| `WORKSPACE_DATA_DIR` | No | home directory | Base directory for the credential store (`<dir>/.workspace/`); use an absolute path for a mounted volume. |
+| `WORKSPACE_DATA_DIR` | No | home directory | Base directory for the credential store (`<dir>/.n24q02m/workspace/`); use an absolute path for a mounted volume. |
+| `N24Q02M_HOME` | No | `~/.n24q02m` | Shared n24q02m state root when `WORKSPACE_DATA_DIR` is unset (uses `<N24Q02M_HOME>/workspace/`). |
 | `PORT` | No | `0` (OS-assigned); `8080` in the image | Listen port (http). |
 | `HOST` | No | `127.0.0.1` | Bind address (http); `0.0.0.0` to expose the container. |
 

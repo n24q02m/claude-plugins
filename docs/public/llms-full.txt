@@ -23,7 +23,7 @@ A curated stack of MCP servers for Claude Code, Codex, Gemini CLI, Cursor, and W
 Every server runs on a machine you control; there is no hosted endpoint and no browser credential form.
 
 - **stdio**: the client launches the server as a subprocess. Simplest; single-user; credentials from the environment or from the server's `auth` CLI.
-- **http**: you start the server (loopback by default) and the client connects to `/mcp`. Wet and Mnemo are HTTP-only; Telegram, Notion, Email and Workspace offer it next to stdio.
+- **http**: you start the server (loopback by default) and the client connects to `/mcp`. Wet, Mnemo, CRG, Telegram, Notion, Email and Workspace all support both stdio and http (the wet Claude Code plugin uses http).
 - **HTTP auth modes**: `no-auth` (loopback only), `token` (one shared bearer token, stored as a hash), and `multi` (one token per user, each mapped to its own credential namespace by a users file).
 
 ## Servers

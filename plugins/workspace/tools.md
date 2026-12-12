@@ -4,7 +4,7 @@ workspace exposes Google Workspace through 11 composite tools driven by an `acti
 
 Every domain tool also accepts `account` -- the email address of the Google account the call should act as. Omit it and the call runs against the primary account. Naming an account that is not configured is an error that says so; the call is never quietly rerouted to the primary, because a silent fallback would act on the wrong mailbox or drive.
 
-`time`, `config`, and `help` need no Google account. Over HTTP they answer before a user has consented; in stdio the server serves MCP only after the first consent completes. `time` is the quickest check that the server is wired up at all.
+`time`, `config`, and `help` need no Google account. Both over HTTP and over stdio they answer immediately without an account (calling a domain tool returns setup instructions until an account is authorized via `workspace auth` or `config(action="account_add")`). `time` is the quickest check that the server is wired up at all.
 
 The parameter names below are the ones the action handlers read. Where the advertised input schema lists a different name (for example `destinationFolderId`, `spaceId`, or `resourceName`), the handler ignores it.
 
@@ -182,7 +182,7 @@ Credential state and account management.
 | Action | Purpose | Key parameters |
 |---|---|---|
 | `status` | Credential state, the configured accounts, and which one is primary | -- |
-| `setup_start` | Return setup instructions: run `workspace auth` on the host to start the Google consent flow, then retry the tool (stdio servers start this flow automatically on first run) | -- |
+| `setup_start` | Return setup instructions: run `workspace auth` on the host (or `config(action="account_add")` in stdio) to start the Google consent flow, then retry the tool | -- |
 | `setup_reset` | Wipe the calling user's saved credentials (every account in that store) | -- |
 | `setup_complete` | Re-check state after consent | -- |
 | `account_add` | Stdio: return a loopback URL that adds one more account once consent completes. HTTP: return the `workspace auth --user <namespace>` command to run on the host | `value` (`"primary"` makes the new account primary; stdio only) |

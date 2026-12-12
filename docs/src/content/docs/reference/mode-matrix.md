@@ -10,8 +10,8 @@ Every server runs on a machine you control. A server offers `stdio`, `http`, or 
 | Server | stdio | http | HTTP auth modes | Default |
 |---|:-:|:-:|---|---|
 | `hull` | — | — | — | (foundation library, not a server) |
-| `wet` | — | yes | `no-auth`, `token`, `multi` | `http` (only transport) |
-| `mnemo` | — | yes | `no-auth`, `token`, `multi` | `http` (only transport) |
+| `wet` | yes (`wet mcp`) | yes (`wet server start` / `--http`) | `no-auth`, `token`, `multi` | `stdio` (`wet mcp`); plugin uses `http` |
+| `mnemo` | yes (`n24q02m-mnemo mcp`) | yes (`n24q02m-mnemo mcp --http`) | `no-auth`, `token`, `multi` | `stdio` |
 | `crg` | yes | yes | `no-auth`, `token`, `multi` | `stdio` |
 | `telegram` | yes | yes | `no-auth`, `token`, `multi` | `stdio` |
 | `notion` | yes | yes | `multi` (default), `token`, `no-auth` | `stdio` |
@@ -29,7 +29,7 @@ The server runs as a child of the MCP client over stdin/stdout. Credentials come
 
 ### http
 
-You start the server (`--http`, or `MCP_TRANSPORT=http`; Wet and Mnemo are always HTTP) and the client connects to `http://<host>:<port>/mcp`. It binds to loopback by default.
+You start the server (`--http`, `MCP_TRANSPORT=http`, or `wet server start` / `crg server start`) and the client connects to `http://<host>:<port>/mcp`. It binds to loopback by default.
 
 ### HTTP auth modes
 
@@ -39,7 +39,7 @@ You start the server (`--http`, or `MCP_TRANSPORT=http`; Wet and Mnemo are alway
 
 ## Default transport rationale
 
-`stdio` is the default wherever the server can run as a child process: no setup beyond credentials. Wet and Mnemo are HTTP-only because they hold a long-lived local index and models, so one process serves every client on the machine.
+`stdio` is the default wherever the server runs as a child process: no setup beyond credentials. Wet and Mnemo support both `stdio` (`wet mcp`, `n24q02m-mnemo mcp`) and `http` (`wet server start`, `n24q02m-mnemo mcp --http`); run `http` when you want one shared local index and loaded models across every client on the machine (the `wet` plugin connects over `http`).
 
 `workspace` never takes pasted Google credentials: the user consents on Google's own screen. In `stdio` that consent returns to a loopback address; in `http` the operator runs `workspace auth --user <namespace>` on the host to consent for each namespace. The two paths use different Google OAuth client types (Desktop for `stdio`, Web application for `http`).
 

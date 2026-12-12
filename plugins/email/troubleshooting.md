@@ -39,7 +39,7 @@ There is no browser setup form and no runtime credential editor: credentials are
 
 ## Outlook sign-in
 
-Run `email auth outlook <address>` (for example `npx @n24q02m/email auth outlook <address>`), open the Microsoft URL it prints, and enter the code. Tokens are saved to `~/.email/tokens.json` (a token file from an earlier release under `~/.better-email-mcp/` is copied forward on the next start); `email logout [<address>]` removes them. A work or school (Microsoft 365) mailbox also needs `OUTLOOK_TENANT` and `OUTLOOK_EXTRA_DOMAINS`, see [setup](/servers/email/setup/).
+Run `email auth outlook <address>` (for example `npx @n24q02m/email auth outlook <address>`), open the Microsoft URL it prints, and enter the code. Tokens are saved to `~/.n24q02m/email/tokens.json` (or `profiles/<profile>/tokens.json` when `--profile` is used; a token file from an earlier release under `~/.email/` or `~/.better-email-mcp/` is copied forward on the next start for the default profile); `email logout [<address>]` removes them. A work or school (Microsoft 365) mailbox also needs `OUTLOOK_TENANT` and `OUTLOOK_EXTRA_DOMAINS`, see [setup](/servers/email/setup/).
 
 ## HTTP server refuses to start or returns 401
 

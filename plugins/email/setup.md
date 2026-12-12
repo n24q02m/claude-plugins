@@ -111,7 +111,7 @@ Clients send a bearer token unless the mode is `no-auth`. What the token reaches
 | `MCP_AUTH_MODE` | Who can call | Which mailboxes a call reaches |
 |---|---|---|
 | `token` (or unset with a hash) | anyone holding the one shared token (`MCP_AUTH_TOKEN_HASH`) | the server-wide accounts (accounts file, env vars, `email auth outlook`) |
-| `multi` | each user in a hull `users.toml` token table (`MCP_USERS_FILE`) | only that user's own namespace: `users/<namespace>/accounts.toml` and `users/<namespace>/tokens.json` under `<base>/.email/` (base: `EMAIL_DATA_DIR`, else `$HOME`) |
+| `multi` | each user in a hull `users.toml` token table (`MCP_USERS_FILE`) | only that user's own namespace: `users/<namespace>/accounts.toml` and `users/<namespace>/tokens.json` under `<base>/.n24q02m/email/` (base: `EMAIL_DATA_DIR`, else `N24Q02M_HOME`, else `$HOME`) |
 | `no-auth` (or unset, no hash, loopback bind) | anything that can reach the loopback port | the server-wide accounts |
 
 In `token` and `multi` mode a request with no token or a wrong one gets `401`. The server binds `0.0.0.0` unless `HOST` says otherwise, and with no mode and no hash it refuses to start on a non-loopback bind, so every container needs a token hash or a users file.
@@ -141,7 +141,7 @@ docker run -p 8080:8080 \
   n24q02m/email:latest
 ```
 
-`-v email-data:/data` keeps saved Outlook tokens (`/data/.email/`) across restarts. The repository also ships `docker-compose.http.yml`, which builds the `http` image target, reads the hash from `EMAIL_MCP_TOKEN_HASH`, and publishes the server on `127.0.0.1:8082` only. To serve other machines, put your own TLS reverse proxy in front of it.
+`-v email-data:/data` keeps saved Outlook tokens (`/data/.n24q02m/email/`) across restarts. The repository also ships `docker-compose.http.yml`, which builds the `http` image target, reads the hash from `EMAIL_MCP_TOKEN_HASH`, and publishes the server on `127.0.0.1:8082` only. To serve other machines, put your own TLS reverse proxy in front of it.
 
 ### Several users (multi mode)
 
@@ -160,10 +160,10 @@ namespace = "bob"
 rpm = 60
 ```
 
-Then give each namespace its mailboxes under `<base>/.email/`, in the accounts file schema (see "Accounts file" below):
+Then give each namespace its mailboxes under `<base>/.n24q02m/email/`, in the accounts file schema (see "Accounts file" below):
 
 ```bash
-# <base>/.email/users/alice/accounts.toml  (in Docker: /data/.email/users/alice/accounts.toml)
+# <base>/.n24q02m/email/users/alice/accounts.toml  (in Docker: /data/.n24q02m/email/users/alice/accounts.toml)
 # and/or an Outlook grant for one namespace:
 email auth outlook alice@outlook.com --user alice
 MCP_AUTH_MODE=multi MCP_USERS_FILE=/data/users.toml email --http
@@ -275,7 +275,9 @@ EMAIL_CREDENTIALS=user@custom.com:password:localhost:1993
 | `EMAIL_CREDENTIALS` | Alternative | -- | `email:app-password` per account, comma-separated for multiple accounts. Optional custom IMAP host/port: `email:password:imap_host:imap_port`. |
 | `EMAIL_USER` | Alternative (single account) | -- | Email address; used with `EMAIL_APP_PASSWORD`. |
 | `EMAIL_APP_PASSWORD` | Alternative (single account) | -- | App password (Gmail/Yahoo/iCloud) or Outlook App Password; used with `EMAIL_USER`. |
-| `EMAIL_DATA_DIR` | No | `$HOME` | Base directory for the server's own files; saved Outlook tokens live in `<dir>/.email/tokens.json`. |
+| `EMAIL_DATA_DIR` | No | `$HOME` | Base directory for the server's own files; saved Outlook tokens and accounts live in `<dir>/.n24q02m/email/`. |
+| `N24Q02M_HOME` | No | `~/.n24q02m` | Shared n24q02m state root when `EMAIL_DATA_DIR` is unset (uses `<N24Q02M_HOME>/email/`). |
+| `EMAIL_PROFILE` / `--profile` | No | `default` | Isolate `accounts.toml`, `tokens.json`, `.secret`, and `config.json` under `profiles/<profile>/` (skips legacy migration). |
 | `EMAIL_MCP_DRAFT_ONLY` | No | -- | Set to `1` for agents that read untrusted mail: `new`/`reply`/`forward` save to Drafts instead of sending, and `move`/`archive`/`trash`/`setup_reset` are removed from the tool list. |
 | `MCP_TRANSPORT` | No | `stdio` (npx), `http` (Docker image) | Set to `http` (or pass `--http`) to run the HTTP server. `TRANSPORT_MODE` is an accepted alias. |
 | `MCP_AUTH_MODE` | No (HTTP) | -- | `token`, `multi` or `no-auth`. Unset: a token hash selects `token`; without one HTTP runs unauthenticated only on loopback and refuses any other bind. |

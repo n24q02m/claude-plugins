@@ -220,7 +220,8 @@ In `token` and `multi` modes the client must send `Authorization: Bearer <your-t
 | `MCP_RPM` | No (http, `token`) | -- | Optional per-minute request cap. |
 | `PORT` | No | `0` (OS-assigned) | Server port; set explicitly to bind a fixed port. |
 | `HOST` | No | `127.0.0.1` | Bind address (http mode); set `0.0.0.0` to expose the container. |
-| `NOTION_DATA_DIR` | No | home directory | Base directory of the credential store (`<dir>/.notion/`). A relative value must stay inside the home directory. In a container (image 2.45.0 or later), `NOTION_DATA_DIR=/data` with a volume on `/data` keeps the store across restarts. |
+| `NOTION_DATA_DIR` | No | home directory | Base directory of the credential store (`<dir>/.n24q02m/notion/`). A relative value must stay inside the home directory. In a container (image 2.45.0 or later), `NOTION_DATA_DIR=/data` with a volume on `/data` keeps the store across restarts. |
+| `N24Q02M_HOME` | No | `~/.n24q02m` | Shared n24q02m state root when `NOTION_DATA_DIR` is unset (uses `<N24Q02M_HOME>/notion/`). |
 
 ## Troubleshooting
 

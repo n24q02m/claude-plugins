@@ -155,7 +155,9 @@ Keep the token in the client's secret store or environment, not in a committed f
 | `EMAIL_CREDENTIALS` | Alternative | -- | `email:app-password` per account, comma-separated for multiple accounts. Optional custom IMAP host/port: `email:password:imap_host:imap_port`. |
 | `EMAIL_USER` | Alternative (single account) | -- | Email address; used with `EMAIL_APP_PASSWORD`. |
 | `EMAIL_APP_PASSWORD` | Alternative (single account) | -- | App password (Gmail/Yahoo/iCloud) or Outlook App Password; used with `EMAIL_USER`. |
-| `EMAIL_DATA_DIR` | No | `$HOME` | Base directory for the server's own files; saved Outlook tokens live in `<dir>/.email/tokens.json`. |
+| `EMAIL_DATA_DIR` | No | `$HOME` | Base directory for the server's own files; saved Outlook tokens and accounts live in `<dir>/.n24q02m/email/`. |
+| `N24Q02M_HOME` | No | `~/.n24q02m` | Shared n24q02m state root when `EMAIL_DATA_DIR` is unset (uses `<N24Q02M_HOME>/email/`). |
+| `EMAIL_PROFILE` / `--profile` | No | `default` | Isolate `accounts.toml`, `tokens.json`, `.secret`, and `config.json` under `profiles/<profile>/`. |
 | `MCP_TRANSPORT` | No | `stdio` (npx), `http` (Docker image) | Set to `http` (or pass `--http`) to run the HTTP server. `TRANSPORT_MODE` is an accepted alias. |
 | `MCP_AUTH_MODE` | No (HTTP) | -- | `token`, `multi` or `no-auth`. Unset: a token hash selects `token`; without one HTTP runs unauthenticated only on loopback. |
 | `MCP_AUTH_TOKEN_HASH` | HTTP `token` mode | -- | scrypt hash of the shared Bearer token, from `email token hash`. `EMAIL_MCP_TOKEN_HASH` is the older name and still works. |
