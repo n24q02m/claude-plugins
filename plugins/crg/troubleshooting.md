@@ -46,7 +46,7 @@ For Cohere `embed-v4.0` and Voyage `voyage-4-lite`, stored and returned vectors 
 ## HTTP instance: connection refused, 401, or refuses to start
 
 - The server exposes `/mcp`. Check the instance is up: `crg server start` defaults to `http://127.0.0.1:8000/mcp`, the compose stack to `http://127.0.0.1:8772/mcp`.
-- A 401 means the Bearer token the client sends does not match `token_hash` in `config.toml`. Clients send the plaintext token; the file stores only the `scrypt$...` hash. To replace a lost token, mint a new one, run `crg token hash <token>` (or `printf '%s' "$TOKEN" | hull token hash`), paste the hash into `token_hash`, and restart.
+- A 401 means the Bearer token the client sends does not match `token_hash` in `config.toml`. Clients send the plaintext token; the file stores only the `scrypt$...` hash. To replace a lost token, mint a new one, run `printf '%s' "$TOKEN" | crg token hash` (or `printf '%s' "$TOKEN" | hull token hash`), paste the hash into `token_hash`, and restart.
 - `auth = "no-auth"` only binds loopback. In the compose container, which binds `0.0.0.0`, set `auth = "token"` or `"multi"`.
 
 ## Transport mismatch / duplicate entries in `/mcp`

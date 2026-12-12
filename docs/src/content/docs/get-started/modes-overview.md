@@ -28,7 +28,7 @@ A server is started in one of two **transports**. Over HTTP it additionally runs
 
 Pick `stdio` if you use one client on one machine. It is the default for telegram, notion, email, workspace and crg.
 
-Pick `http` with `no-auth` if you want a long-running local server and nothing else can reach your loopback port. Wet and Mnemo only offer HTTP, so this is their simplest setup.
+Pick `http` with `no-auth` if you want a long-running local server and nothing else can reach your loopback port. Wet and Mnemo also support `stdio` (`wet mcp`, `n24q02m-mnemo mcp`), while HTTP (`wet server start`, `n24q02m-mnemo mcp --http`) shares one long-lived index across sessions (and the `wet` plugin connects over HTTP).
 
 Pick `http` with `token` if you expose the server beyond loopback for yourself or a small trusted group that shares one identity.
 

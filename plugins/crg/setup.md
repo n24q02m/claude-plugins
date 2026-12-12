@@ -107,7 +107,7 @@ With `auth = "multi"`, each namespace gets its own graph at `<CRG_DATA_DIR>/subs
 
 ```bash
 python -c "import secrets; print(secrets.token_urlsafe(32))"   # 1. mint a token
-crg token hash <token>                                          # 2. print the scrypt$ hash
+printf '%s' "$TOKEN" | crg token hash                                # 2. print the scrypt$ hash
 ```
 
 3. Paste the printed `scrypt$...` value into `token_hash` and restart the server.
@@ -155,8 +155,9 @@ crg reads only the variables below. Vendor-specific key variables (`OPENAI_API_K
 | `LOCAL_RERANK_MODEL` | No | empty | Fastretrieval `TextCrossEncoder` model ID for query reranking; empty disables reranking |
 | `HULL_EMBED_API_KEY` | No | -- | Host-injected key for the `[models.embed]` cell; overrides the cell `api_key` |
 | `HULL_CHAT_API_KEY` | No | -- | Host-injected key for the `[models.chat]` cell; enables LLM summaries when the cell model is set |
-| `CRG_CONFIG_DIR` | No | `~/.crg` | Directory holding the instance `config.toml` |
-| `CRG_DATA_DIR` | No | `~/.crg` | Per-user data directory for HTTP multi-user graphs |
+| `CRG_CONFIG_DIR` | No | `~/.n24q02m/crg` | Directory holding the instance `config.toml` |
+| `CRG_DATA_DIR` | No | `~/.n24q02m/crg` | Per-user data directory for HTTP multi-user graphs |
+| `N24Q02M_HOME` | No | `~/.n24q02m` | Shared n24q02m state root when `CRG_CONFIG_DIR` / `CRG_DATA_DIR` are unset |
 | `CRG_CREDENTIALS_DB` | No | `~/.hull/hull.db` | Provider key-pool database, shared with every hull surface |
 | `MCP_TRANSPORT` | No | `stdio` | Set to `http` to run the HTTP transport (`TRANSPORT_MODE=http` also works) |
 | `MCP_HOST` | No | from config | Bind host for HTTP mode; overrides `[server] host` |

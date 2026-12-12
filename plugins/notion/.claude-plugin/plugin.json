@@ -1,6 +1,6 @@
 {
   "name": "notion",
-  "description": "Markdown-first Notion API integration — 8 composite tools, ~95% coverage",
+  "description": "Markdown-first Notion API integration — 10 tools (8 domain + config, help), ~95% coverage",
   "version": "2.48.2",
   "userConfig": {
     "NOTION_TOKEN": {

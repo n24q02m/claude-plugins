@@ -55,7 +55,7 @@ When you run `/plugin install`, Claude Code prompts for the following. Sensitive
    /plugin install workspace@n24q02m-plugins
    ```
 4. Restart Claude Code -- the plugin auto-loads with your client injected.
-5. On the **first run** the server starts a temporary consent server on `127.0.0.1` and prints `Google authorization required. Open <url> in a browser to continue.` on stderr. Open that URL on the same machine and approve once; the refresh token is stored encrypted on your machine (`~/.n24q02m/workspace/config.json`), so later runs start without asking again.
+5. `time`, `config`, and `help` work immediately with no Google account. To authorize a Google account, run `workspace auth` on your machine (or call `config(action="account_add")` in stdio, which starts a temporary loopback consent server on `127.0.0.1` and prints `Google authorization required. Open <url> in a browser to continue.` on stderr). Open that URL and approve once; the refresh token is stored encrypted locally (`~/.n24q02m/workspace/config.json`, or legacy `~/.workspace/config.json`), so later runs start without asking again.
 
 Or configure it by hand in any MCP client:
 
@@ -205,7 +205,8 @@ How the bearer header is set differs per client; see your client's documentation
 | `MCP_TRANSPORT` | No | `stdio` | `http` selects HTTP mode. `--http` on the command line and `TRANSPORT_MODE=http` do the same. |
 | `CREDENTIAL_SECRET` | Yes (http) | -- | Persistent secret deriving each user's credential-encryption key. HTTP startup fails if it is absent. |
 | `WORKSPACE_USERS_FILE` | No | `~/.hull/users.toml` (hull default) | Users file that maps each bearer token to a user namespace (http mode). The file must exist. |
-| `WORKSPACE_DATA_DIR` | No | home directory | Base directory for the credential store (`<dir>/.workspace/`). A relative value is resolved under the home directory and must stay inside it, so use an absolute path for a mounted volume. |
+| `WORKSPACE_DATA_DIR` | No | home directory | Base directory for the credential store (`<dir>/.n24q02m/workspace/`). A relative value is resolved under the home directory and must stay inside it, so use an absolute path for a mounted volume. |
+| `N24Q02M_HOME` | No | `~/.n24q02m` | Shared n24q02m state root when `WORKSPACE_DATA_DIR` is unset (reads/writes `<N24Q02M_HOME>/workspace/`). |
 | `PORT` | No | `0` (OS-assigned); `8080` in the image | Listen port (http mode). |
 | `HOST` | No | `127.0.0.1` | Bind address (http mode); set `0.0.0.0` to expose the container. |
 
@@ -243,9 +244,9 @@ Your consent screen is still unpublished. Add your Google account as a test user
 
 Google binds redirect URIs to the OAuth client type. Stdio needs a Desktop app client; HTTP needs a Web application client. If the type is right, check that the Web client's authorized redirect URIs match what the consent flow uses, scheme and path exactly.
 
-### No browser opens on first run
+### No browser opens during consent
 
-The server does not open a browser itself: it prints `Google authorization required. Open <url> in a browser to continue.` on stderr. Open that URL on the same machine, because the consent server listens on `127.0.0.1`. A container cannot complete this flow: authorize once outside Docker (Method 1 or `npx @n24q02m/workspace`) and mount the resulting `~/.workspace` directory into the container, or run HTTP mode and consent with `workspace auth --user <namespace>` on the host.
+The CLI (`workspace auth`) and `config(action="account_add")` do not force an unrequested prompt before consent: they print `Google authorization required. Open <url> in a browser to continue.` on stderr (or return the loopback URL). Open that URL on the same machine, because the consent server listens on `127.0.0.1`. A container cannot complete this flow: authorize once outside Docker (Method 1 or `npx @n24q02m/workspace auth`) and mount `~/.n24q02m/workspace` (or legacy `~/.workspace`) into the container, or run HTTP mode and consent with `workspace auth --user <namespace>` on the host.
 
 ### A Workspace API returns 403
 

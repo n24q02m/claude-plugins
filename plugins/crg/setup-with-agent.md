@@ -91,7 +91,7 @@ No authentication. The server runs as your OS user against local checkouts. Opti
 
 ### HTTP Mode
 
-Set `[server] auth` in `config.toml`: `no-auth` (loopback only), `token` (one shared Bearer token), or `multi` (per-user tokens via `users.toml`). For `token`, mint a token, run `crg token hash <token>`, paste the `scrypt$...` output into `token_hash`, and give clients the plaintext token as `Authorization: Bearer <token>`.
+Set `[server] auth` in `config.toml`: `no-auth` (loopback only), `token` (one shared Bearer token), or `multi` (per-user tokens via `users.toml`). For `token`, mint a token, run `printf '%s' "$TOKEN" | crg token hash`, paste the `scrypt$...` output into `token_hash`, and give clients the plaintext token as `Authorization: Bearer <token>`.
 
 ## Verification
 

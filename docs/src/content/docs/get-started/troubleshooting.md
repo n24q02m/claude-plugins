@@ -61,6 +61,12 @@ Check:
 - You restarted the server after editing the users file.
 - In `multi` mode, the token belongs to the user you expect: credentials are stored per namespace, so a different token reaches different (possibly empty) credentials.
 
+## Windows PowerShell blocks `npx` (`ExecutionPolicy`)
+
+Symptom: invoking `npx` in Windows PowerShell or a plugin/MCP client fails with `npx.ps1 cannot be loaded because running scripts is disabled on this system`.
+
+Fix: call `npx.cmd` (or invoke `node` directly) instead of bare `npx` in MCP client configs or PowerShell commands, or allow local scripts once for your user with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
 ## Rate limits
 
 Some servers proxy upstream APIs (Notion, Telegram, Gemini). Upstream rate limits propagate as 429 errors. Server logs the upstream response.

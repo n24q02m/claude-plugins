@@ -2,7 +2,7 @@
 
 > Give this file to your AI agent to automatically set up the notion MCP server.
 
-The server authenticates with a **Notion integration token** (`ntn_...`). There is no browser setup form and no OAuth flow. The token comes from the `NOTION_TOKEN` environment variable or from `notion auth`, which stores it under `~/.notion/`. The user must create the integration themselves; the agent cannot do that step.
+The server authenticates with a **Notion integration token** (`ntn_...`). There is no browser setup form and no OAuth flow. The token comes from the `NOTION_TOKEN` environment variable or from `notion auth`, which stores it under `~/.n24q02m/notion/` (legacy `~/.notion/` is copied forward once on startup). The user must create the integration themselves; the agent cannot do that step.
 
 ## Method overview
 
@@ -54,7 +54,7 @@ To keep the token out of client config, store it once on the machine that runs t
 NOTION_TOKEN=<your-notion-token> npx -y @n24q02m/notion auth
 ```
 
-`notion auth` reads the token from `NOTION_TOKEN` or prompts for it (never from argv), verifies it with Notion, and saves it to `~/.notion/config.json`.
+`notion auth` reads the token from `NOTION_TOKEN` or prompts for it (never from argv), verifies it with Notion, and saves it to `~/.n24q02m/notion/config.json`.
 
 ## Option 2: Docker stdio (fallback)
 
@@ -158,7 +158,8 @@ The client must send `Authorization: Bearer <your-token>` in `token` and `multi`
 | `MCP_RPM` | No (http, `token`) | -- | Optional per-minute request cap. |
 | `PORT` | No | `0` (OS-assigned) | Server port (http mode). |
 | `HOST` | No | `127.0.0.1` | Bind address (http mode); set `0.0.0.0` to expose the container. |
-| `NOTION_DATA_DIR` | No | home directory | Base directory of the credential store (`<dir>/.notion/`). A relative value must stay inside the home directory. In a container (image 2.45.0 or later), `NOTION_DATA_DIR=/data` with a volume on `/data` keeps the store across restarts. |
+| `NOTION_DATA_DIR` | No | home directory | Base directory of the credential store (`<dir>/.n24q02m/notion/`). A relative value must stay inside the home directory. In a container (image 2.45.0 or later), `NOTION_DATA_DIR=/data` with a volume on `/data` keeps the store across restarts. |
+| `N24Q02M_HOME` | No | `~/.n24q02m` | Shared n24q02m state root when `NOTION_DATA_DIR` is unset (uses `<N24Q02M_HOME>/notion/`). |
 
 ## Authentication
 

@@ -102,7 +102,7 @@ Mint the token hash first. The token is read from stdin or a prompt, never from 
 printf '%s' "$TOKEN" | uvx --python 3.13 --from n24q02m-telegram telegram token hash   # prints scrypt$...
 ```
 
-Settings live in the host-owned `~/.telegram/config.toml`. MCP clients never see it:
+Settings live in the host-owned `~/.n24q02m/telegram/config.toml` (override root with `N24Q02M_HOME`). MCP clients never see it:
 
 ```toml
 [server]
@@ -110,7 +110,7 @@ host = "127.0.0.1"   # default; --host overrides
 port = 8000          # default; --port overrides
 auth = "token"       # "no-auth" | "token" | "multi"
 token_hash = "scrypt$..."
-# users_file = "~/.telegram/users.toml"   # multi mode; this is the default
+# users_file = "~/.n24q02m/telegram/users.toml"   # multi mode; this is the default
 # rpm = 60                    # optional request cap per minute, token mode only
 ```
 
@@ -177,6 +177,7 @@ Keep the token in the client's secret store or environment, not in a committed f
 | `USE_BUNDLED_TELEGRAM_CLIENT` | No | `true` | Set to `false` to require your own API pair |
 | `TELEGRAM_SESSION_NAME` | No | `default` | Telethon session file name |
 | `TELEGRAM_DATA_DIR` | No | `~/.n24q02m/telegram` | Telethon session directory (saved credentials stay in `~/.n24q02m/telegram/`) |
+| `N24Q02M_HOME` | No | `~/.n24q02m` | Shared n24q02m state root (stores `telegram/` under `<N24Q02M_HOME>/telegram/`) |
 | `MCP_TRANSPORT` | No | `stdio` | Set to `http` (or pass `--http`) to start the HTTP server; `TRANSPORT_MODE` is an alias |
 
 There is no `TELEGRAM_PASSWORD` variable: `telegram auth` prompts for the 2FA password and never stores it in the environment.

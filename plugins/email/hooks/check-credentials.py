@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """PreToolUse hook: hint when email credentials are not configured.
 
-Non-blocking hint only. The server handles the unconfigured state itself: its
-tools return instructions to set EMAIL_CREDENTIALS (or EMAIL_USER +
-EMAIL_APP_PASSWORD) or to run `email auth outlook <address>`. There is no relay
-or browser setup form.
+Non-blocking hint only. Over stdio with no credentials configured, the server
+exits fast (code 1) at startup with setup instructions; over HTTP without
+credentials, its tools return instructions to set EMAIL_CREDENTIALS (or
+EMAIL_USER + EMAIL_APP_PASSWORD), write accounts.toml, or run
+`email auth outlook <address>`. There is no relay or browser setup form.
 """
 
 import json
@@ -95,8 +96,8 @@ def main() -> None:
     if _is_configured():
         sys.exit(0)
 
-    # Non-blocking hint: let server handle unconfigured state
-    # (its tools return setup instructions; no relay or setup form exists)
+    # Non-blocking hint: over HTTP its tools return setup instructions; over
+    # stdio the server itself exits fast (code 1) with setup instructions.
     print(
         json.dumps(
             {
