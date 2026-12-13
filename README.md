@@ -91,7 +91,7 @@ When you run `/plugin install`, Claude Code prompts for that plugin's credential
 ### Cloud providers (wet, mnemo, crg)
 
 Cloud model selection is separate from installing a plugin and is configured on
-the machine that runs the server, in `~/.<server>/config.toml`. Do not infer a
+the machine that runs the server, in `~/.n24q02m/<server>/config.toml`. Do not infer a
 fallback chain just because several keys are present.
 
 - Wet and Mnemo use model cells: `[models.embed]`, `[models.rerank]` and
@@ -166,6 +166,7 @@ uvx --python 3.14 --from n24q02m-wet wet mcp            # stdio (add --http for 
 uvx --python 3.14 n24q02m-mnemo mcp                     # stdio (add --http or run bare for HTTP)
 uvx --python 3.14 n24q02m-telegram
 uvx --python 3.14 n24q02m-crg
+uvx --python 3.14 n24q02m-workspace
 ```
 
 **TypeScript plugins** (npx / bunx / docker):
