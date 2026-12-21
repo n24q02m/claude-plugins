@@ -73,6 +73,7 @@ jobs:
         uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
         with:
           mode: firewall
+          shims: false
 
       # Every test module under scripts/ and plugins/ (pytest.ini), including the
       # portable harness adapter schema test; .coveragerc scopes coverage to the
