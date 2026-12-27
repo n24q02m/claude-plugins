@@ -4,7 +4,7 @@
       "product": {
         "id": "wet",
         "name": "wet",
-        "version": "3.32.0",
+        "version": "3.32.1",
         "source_ref": "plugins/wet"
       },
       "harness": "claude-code",
@@ -40,7 +40,7 @@
       "product": {
         "id": "wet",
         "name": "wet",
-        "version": "3.32.0",
+        "version": "3.32.1",
         "source_ref": "plugins/wet"
       },
       "harness": "codex-cli",
@@ -76,7 +76,7 @@
       "product": {
         "id": "wet",
         "name": "wet",
-        "version": "3.32.0",
+        "version": "3.32.1",
         "source_ref": "plugins/wet"
       },
       "harness": "opencode",
@@ -112,7 +112,7 @@
       "product": {
         "id": "wet",
         "name": "wet",
-        "version": "3.32.0",
+        "version": "3.32.1",
         "source_ref": "plugins/wet"
       },
       "harness": "cursor",
@@ -148,7 +148,7 @@
       "product": {
         "id": "wet",
         "name": "wet",
-        "version": "3.32.0",
+        "version": "3.32.1",
         "source_ref": "plugins/wet"
       },
       "harness": "github-copilot-vscode",
@@ -184,7 +184,7 @@
       "product": {
         "id": "wet",
         "name": "wet",
-        "version": "3.32.0",
+        "version": "3.32.1",
         "source_ref": "plugins/wet"
       },
       "harness": "gemini-cli",
@@ -220,7 +220,7 @@
       "product": {
         "id": "mnemo",
         "name": "mnemo",
-        "version": "2.31.0",
+        "version": "2.31.1",
         "source_ref": "plugins/mnemo"
       },
       "harness": "claude-code",
@@ -255,7 +255,7 @@
       "product": {
         "id": "mnemo",
         "name": "mnemo",
-        "version": "2.31.0",
+        "version": "2.31.1",
         "source_ref": "plugins/mnemo"
       },
       "harness": "codex-cli",
@@ -290,7 +290,7 @@
       "product": {
         "id": "mnemo",
         "name": "mnemo",
-        "version": "2.31.0",
+        "version": "2.31.1",
         "source_ref": "plugins/mnemo"
       },
       "harness": "opencode",
@@ -325,7 +325,7 @@
       "product": {
         "id": "mnemo",
         "name": "mnemo",
-        "version": "2.31.0",
+        "version": "2.31.1",
         "source_ref": "plugins/mnemo"
       },
       "harness": "cursor",
@@ -360,7 +360,7 @@
       "product": {
         "id": "mnemo",
         "name": "mnemo",
-        "version": "2.31.0",
+        "version": "2.31.1",
         "source_ref": "plugins/mnemo"
       },
       "harness": "github-copilot-vscode",
@@ -395,7 +395,7 @@
       "product": {
         "id": "mnemo",
         "name": "mnemo",
-        "version": "2.31.0",
+        "version": "2.31.1",
         "source_ref": "plugins/mnemo"
       },
       "harness": "gemini-cli",
@@ -430,7 +430,7 @@
       "product": {
         "id": "notion",
         "name": "notion",
-        "version": "2.50.0",
+        "version": "2.50.1",
         "source_ref": "plugins/notion"
       },
       "harness": "claude-code",
@@ -471,7 +471,7 @@
       "product": {
         "id": "notion",
         "name": "notion",
-        "version": "2.50.0",
+        "version": "2.50.1",
         "source_ref": "plugins/notion"
       },
       "harness": "codex-cli",
@@ -512,7 +512,7 @@
       "product": {
         "id": "notion",
         "name": "notion",
-        "version": "2.50.0",
+        "version": "2.50.1",
         "source_ref": "plugins/notion"
       },
       "harness": "opencode",
@@ -553,7 +553,7 @@
       "product": {
         "id": "notion",
         "name": "notion",
-        "version": "2.50.0",
+        "version": "2.50.1",
         "source_ref": "plugins/notion"
       },
       "harness": "cursor",
@@ -594,7 +594,7 @@
       "product": {
         "id": "notion",
         "name": "notion",
-        "version": "2.50.0",
+        "version": "2.50.1",
         "source_ref": "plugins/notion"
       },
       "harness": "github-copilot-vscode",
@@ -635,7 +635,7 @@
       "product": {
         "id": "notion",
         "name": "notion",
-        "version": "2.50.0",
+        "version": "2.50.1",
         "source_ref": "plugins/notion"
       },
       "harness": "gemini-cli",
@@ -922,7 +922,7 @@
       "product": {
         "id": "telegram",
         "name": "telegram",
-        "version": "4.31.0",
+        "version": "4.31.1",
         "source_ref": "plugins/telegram"
       },
       "harness": "claude-code",
@@ -964,7 +964,7 @@
       "product": {
         "id": "telegram",
         "name": "telegram",
-        "version": "4.31.0",
+        "version": "4.31.1",
         "source_ref": "plugins/telegram"
       },
       "harness": "codex-cli",
@@ -1006,7 +1006,7 @@
       "product": {
         "id": "telegram",
         "name": "telegram",
-        "version": "4.31.0",
+        "version": "4.31.1",
         "source_ref": "plugins/telegram"
       },
       "harness": "opencode",
@@ -1048,7 +1048,7 @@
       "product": {
         "id": "telegram",
         "name": "telegram",
-        "version": "4.31.0",
+        "version": "4.31.1",
         "source_ref": "plugins/telegram"
       },
       "harness": "cursor",
@@ -1090,7 +1090,7 @@
       "product": {
         "id": "telegram",
         "name": "telegram",
-        "version": "4.31.0",
+        "version": "4.31.1",
         "source_ref": "plugins/telegram"
       },
       "harness": "github-copilot-vscode",
@@ -1132,7 +1132,7 @@
       "product": {
         "id": "telegram",
         "name": "telegram",
-        "version": "4.31.0",
+        "version": "4.31.1",
         "source_ref": "plugins/telegram"
       },
       "harness": "gemini-cli",
